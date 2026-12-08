@@ -2,10 +2,10 @@ import { usePrints } from "#/hooks/usePrints"
 import { Masonry, useInfiniteLoader } from "masonic"
 import { useCallback } from "react"
 import PrintImage from "./PrintImage"
+import { usePrintsStore } from "#/stores/usePrintsStore"
 
 export default function PrintsList() {
-  // Zustand stand-in
-  const showDelivered = true
+  const showDelivered = usePrintsStore((state) => state.showDelivered)
 
   const {
     data,
@@ -44,7 +44,7 @@ export default function PrintsList() {
 
   return (
     <Masonry
-      // items={prints}
+      key={showDelivered ? "with-delivered" : "without-delivered"}
       items={printsNoWiwi}
       render={({ data: print }) => <PrintImage print={print} />}
       columnWidth={150}

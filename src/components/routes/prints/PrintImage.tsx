@@ -1,5 +1,6 @@
 import { Categories } from "#/constants/categories"
 import type { getPrints } from "#/data/prints.server"
+import { usePrintsStore } from "#/stores/usePrintsStore"
 import { CheckCircleIcon } from "@phosphor-icons/react"
 
 type Props = {
@@ -7,8 +8,7 @@ type Props = {
 }
 
 export default function PrintImage({ print }: Props) {
-  // Zustand stand-in
-  const deliveredFade = true
+  const dimDelivered = usePrintsStore((state) => state.dimDelivered)
 
   const allDelivered = print.printJobs.every(
     (job) => job.printJob.deliveredAt !== null,
@@ -16,7 +16,7 @@ export default function PrintImage({ print }: Props) {
 
   return (
     <div
-      className={`${deliveredFade && allDelivered && "opacity-40"}
+      className={`${dimDelivered && allDelivered && "opacity-40"}
 	  @container bg-surface text-foreground rounded-md overflow-hidden shadow-md shadow-surface/25 hover:scale-102 transition-all duration-200 cursor-pointer`}
     >
       <div

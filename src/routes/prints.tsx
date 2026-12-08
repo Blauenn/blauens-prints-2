@@ -1,10 +1,7 @@
 import PrintsList from "#/components/routes/prints/PrintsList"
+import PrintsFilter from "#/components/routes/prints/PrintsMenu/PrintsFilter"
 import InputField from "#/components/ui/field/InputField"
-import {
-  MagnifyingGlassIcon,
-  SlidersIcon,
-  SortAscendingIcon,
-} from "@phosphor-icons/react"
+import { MagnifyingGlassIcon, SortAscendingIcon } from "@phosphor-icons/react"
 import { createFileRoute } from "@tanstack/react-router"
 import { useState } from "react"
 
@@ -16,24 +13,17 @@ function RouteComponent() {
   const [search, setSearch] = useState<string>("")
 
   const buttonStyles =
-    "self-stretch bg-surface hover:bg-surface/75 text-foreground rounded-md flex items-center justify-center gap-4 px-4 py-2 transition-all duration-200 cursor-pointer"
+    "h-full self-stretch bg-surface hover:bg-surface/75 text-foreground rounded-md flex items-center justify-center gap-4 px-4 py-2 transition-all duration-200 cursor-pointer"
 
   return (
     <>
       {/* Search fields */}
       <div className="w-full flex items-stretch gap-2 mb-8">
-        <div className="flex items-center gap-2">
+        <div className="flex items-stretch gap-2">
           {/* Filter button */}
-          <button
-            type="button"
-            onClick={() => console.log("Filter")}
-            className={buttonStyles}
-          >
-            <SlidersIcon weight="bold" className="text-xl" />
-            <p className="hidden md:block">Filters</p>
-          </button>
+          <PrintsFilter className={buttonStyles} />
 
-          {/* Filter button */}
+          {/* Sort button */}
           <button
             type="button"
             onClick={() => console.log("Sort")}
@@ -49,6 +39,7 @@ function RouteComponent() {
           value={search}
           setValue={setSearch}
           placeholder="Search for prints..."
+          name="prints-search"
           className="mr-2"
         />
 
