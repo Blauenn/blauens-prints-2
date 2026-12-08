@@ -1,9 +1,12 @@
-import { Outlet } from '@tanstack/react-router'
+import { Outlet } from "@tanstack/react-router"
+import NavBar from "../navigation/NavBar"
 
 export default function RootLayout() {
   return (
-    <div className="p-8">
-      <main>
+    <div className="text-surface">
+      <NavBar />
+
+      <main className="p-8">
         <Outlet />
       </main>
     </div>
