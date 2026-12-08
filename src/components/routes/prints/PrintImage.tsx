@@ -9,6 +9,7 @@ type Props = {
 
 export default function PrintImage({ print }: Props) {
   const dimDelivered = usePrintsStore((state) => state.dimDelivered)
+  const imageOnly = usePrintsStore((state) => state.imageOnly)
 
   const allDelivered = print.printJobs.every(
     (job) => job.printJob.deliveredAt !== null,
@@ -20,7 +21,7 @@ export default function PrintImage({ print }: Props) {
 	  @container bg-surface text-foreground rounded-md overflow-hidden shadow-md shadow-surface/25 hover:scale-102 transition-all duration-200 cursor-pointer`}
     >
       <div
-        className={`w-full rounded-md ${
+        className={`w-full relative rounded-md ${
           print.image.width && print.image.height
             ? print.image.width > print.image.height
               ? "aspect-3/2"
@@ -29,17 +30,19 @@ export default function PrintImage({ print }: Props) {
         }`}
       >
         {/* Category + number */}
-        <div className="flex items-center justify-between opacity-50 px-2 py-1.5">
-          <p className="text-[11px] font-semibold">
-            <span className="hidden @[160px]:inline">
-              {print.category.name}
-            </span>
-            <span className="@[160px]:hidden">
-              {Categories[print.category.id - 1].name_short}
-            </span>
-          </p>
-          <p className="text-[11px] font-semibold">{print.image.number}</p>
-        </div>
+        {!imageOnly && (
+          <div className="flex items-center justify-between opacity-50 px-2 py-1.5">
+            <p className="text-[11px] font-semibold">
+              <span className="hidden @[160px]:inline">
+                {print.category.name}
+              </span>
+              <span className="@[160px]:hidden">
+                {Categories[print.category.id - 1].name_short}
+              </span>
+            </p>
+            <p className="text-[11px] font-semibold">{print.image.number}</p>
+          </div>
+        )}
 
         {/* Image */}
         {(print.image.thumbnailUrl ?? print.image.imageUrl) ? (
@@ -58,29 +61,31 @@ export default function PrintImage({ print }: Props) {
       </div>
 
       {/* Names */}
-      <div className="flex flex-col px-2 py-2">
-        {print.printJobs.map((job) => (
-          <div
-            key={job.printJob.personId}
-            className={`${job.printJob.deliveredAt && "opacity-40"}
+      {!imageOnly && (
+        <div className="flex flex-col px-2 py-2">
+          {print.printJobs.map((job) => (
+            <div
+              key={job.printJob.personId}
+              className={`${job.printJob.deliveredAt && "opacity-40"}
 	      flex items-center gap-1`}
-          >
-            {job.printJob.deliveredAt && (
-              <CheckCircleIcon
-                weight="fill"
-                className="text-[13px] mb-px opacity-80 text-green-400"
-              />
-            )}
-            <p
-              className={`text-[11px] font-semibold opacity-80
+            >
+              {job.printJob.deliveredAt && (
+                <CheckCircleIcon
+                  weight="fill"
+                  className="text-[13px] mb-px opacity-80 text-green-400"
+                />
+              )}
+              <p
+                className={`text-[11px] font-semibold opacity-80
 		${job.printJob.deliveredAt && "text-green-400"}
 		`}
-            >
-              {job.person.facebook || job.person.instagram}
-            </p>
-          </div>
-        ))}
-      </div>
+              >
+                {job.person.facebook || job.person.instagram}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   )
 }

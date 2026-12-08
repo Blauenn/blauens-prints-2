@@ -1,32 +1,34 @@
 import CheckboxField from "#/components/ui/field/CheckboxField"
 import Popover from "#/components/ui/Popover"
 import { usePrintsStore } from "#/stores/usePrintsStore"
-import { SlidersIcon } from "@phosphor-icons/react"
+import { EyeIcon } from "@phosphor-icons/react"
 
 type Props = {
   className?: string
 }
 
-export default function PrintsFilter({ className }: Props) {
+export default function PrintsViewSettings({ className }: Props) {
   const showDelivered = usePrintsStore((state) => state.showDelivered)
   const dimDelivered = usePrintsStore((state) => state.dimDelivered)
+  const imageOnly = usePrintsStore((state) => state.imageOnly)
 
   const setShowDelivered = usePrintsStore((state) => state.setShowDelivered)
   const setDimDelivered = usePrintsStore((state) => state.setDimDelivered)
+  const setImageOnly = usePrintsStore((state) => state.setImageOnly)
 
   return (
     <Popover
       trigger={
         <button type="button" className={className}>
-          <SlidersIcon weight="bold" className="text-xl" />
-          <p className="hidden md:block">Filters</p>
+          <EyeIcon weight="bold" className="text-xl" />
+          <p className="hidden md:block">View</p>
         </button>
       }
       className="w-64 bg-surface text-foreground rounded-md p-6 shadow-lg"
     >
       <div className="flex items-center gap-4 mb-4">
-        <SlidersIcon weight="bold" className="text-2xl" />
-        <p className="text-2xl font-bold">Filters</p>
+        <EyeIcon weight="bold" className="text-2xl" />
+        <p className="text-xl font-bold">View settings</p>
       </div>
 
       <div className="flex flex-col gap-3">
@@ -43,6 +45,14 @@ export default function PrintsFilter({ className }: Props) {
           checked={dimDelivered}
           onChange={setDimDelivered}
           disabled={!showDelivered}
+          className="ml-2 mb-2"
+        />
+
+        {/* Show names*/}
+        <CheckboxField
+          label="Image only"
+          checked={imageOnly}
+          onChange={setImageOnly}
         />
       </div>
     </Popover>
