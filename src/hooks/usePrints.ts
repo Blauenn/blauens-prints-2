@@ -1,11 +1,15 @@
-import { useQuery } from "@tanstack/react-query"
+import { useInfiniteQuery } from "@tanstack/react-query"
 
 import { getPrintsFn } from "#/data/prints.functions"
 
 export function usePrints() {
-  return useQuery({
+  return useInfiniteQuery({
     queryKey: ["prints"],
-    queryFn: () => getPrintsFn(),
+    queryFn: ({ pageParam }) => getPrintsFn({ data: { page: pageParam } }),
+    initialPageParam: 1,
+    getNextPageParam: (lastPage, allPages) => {
+      return lastPage.length === 30 ? allPages.length + 1 : undefined
+    },
     staleTime: 5 * 60 * 1000,
   })
 }

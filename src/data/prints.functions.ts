@@ -1,13 +1,14 @@
 import { createServerFn } from "@tanstack/react-start"
+import { z } from "zod"
 
-import { getPrints, groupPrintsByImage } from "./prints.server"
+import { getPrints } from "./prints.server"
 
-// Fetch all print jobs, join images
-// Group by image
 export const getPrintsFn = createServerFn({
   method: "GET",
-}).handler(async () => {
-  const prints = await getPrints()
-
-  return groupPrintsByImage(prints)
 })
+  .validator(
+    z.object({
+      page: z.number().int().min(1).default(1),
+    }),
+  )
+  .handler(({ data }) => getPrints(data.page))

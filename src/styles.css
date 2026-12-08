@@ -19,6 +19,10 @@
 	--color-foreground: #FFF4EF;
 }
 
+@utility scale-102 {
+	scale: 102%;
+}
+
 /* Grid background */
 body {
 	background-color: #FFF4EF;
