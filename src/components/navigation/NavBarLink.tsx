@@ -15,7 +15,7 @@ export default function NavBarLink({ to, label }: Props) {
       inactiveProps={{
         className: "border-foreground/0 hover:border-foreground/100",
       }}
-      className="text-2xl font-black border-b-2 transition-all duration-200 cursor-pointer"
+      className="text-2xl border-b-2 transition-all duration-200 cursor-pointer"
     >
       {label}
     </Link>

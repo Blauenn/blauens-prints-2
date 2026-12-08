@@ -3,6 +3,19 @@ import { ListIcon, XIcon } from "@phosphor-icons/react"
 import { useState } from "react"
 import NavBarLink from "./NavBarLink"
 
+type NavBarLinksProps = {
+  omitHome?: boolean
+}
+
+function NavBarLinks({ omitHome }: NavBarLinksProps) {
+  return (
+    <>
+      {omitHome ?? <NavBarLink to="/" label="Home" />}
+      <NavBarLink to="/prints" label="Prints" />
+    </>
+  )
+}
+
 export default function NavBar() {
   // Mobile menu
   const [isOpen, setIsOpen] = useState(false)
@@ -13,19 +26,23 @@ export default function NavBar() {
         Blauens Prints
       </Link>
 
+      <div className="hidden md:flex items-center gap-6">
+        <NavBarLinks omitHome />
+      </div>
+
       {/* Mobile menu button */}
       <button
         onClick={() => {
           setIsOpen(!isOpen)
         }}
-        className="bg-foreground rounded-md p-2 hover:bg-foreground/50 transition-all duration-200 cursor-pointer"
+        className="md:hidden bg-foreground rounded-md p-2 hover:bg-foreground/50 transition-all duration-200 cursor-pointer"
       >
         <ListIcon size={30} className="text-surface" />
       </button>
 
       {/* Mobile menu */}
       {isOpen && (
-        <div className="fixed inset-0 z-100">
+        <div className="md:hidden fixed inset-0 z-100">
           {/* Backdrop */}
           <div
             onClick={() => setIsOpen(false)}
@@ -41,8 +58,7 @@ export default function NavBar() {
               <XIcon size={30} weight="bold" className="text-surface" />
             </button>
 
-            <NavBarLink to="/" label="Home" />
-            <NavBarLink to="/prints" label="All prints" />
+            <NavBarLinks />
           </div>
         </div>
       )}
