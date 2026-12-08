@@ -1,4 +1,5 @@
 import type { getPrints } from "#/data/prints.server"
+import { CheckCircleIcon } from "@phosphor-icons/react"
 
 type Props = {
   print: Awaited<ReturnType<typeof getPrints>>[number]
@@ -30,19 +31,33 @@ export default function PrintImage({ print }: Props) {
             className="w-full h-full object-cover rounded-md bg-foreground/5"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-foreground/50 bg-foreground/5 rounded-md">
-            No image available
+          <div className="w-full h-full flex items-center justify-center text-foreground/50 bg-foreground/5 rounded-md px-4">
+            <p className="text-center font-semibold opacity-25">
+              No image available
+            </p>
           </div>
         )}
       </div>
 
       {/* Names */}
-      <div className="flex items-center px-2 py-2 opacity-75">
-        <p className="text-[11px] font-semibold">
-          {print.printJobs
-            .map((job) => job.person.facebook || job.person.instagram)
-            .join(", ")}
-        </p>
+      <div className="flex flex-col px-2 py-2 opacity-75">
+        {print.printJobs.map((job) => (
+          <div key={job.printJob.personId} className="flex items-center gap-1">
+            {job.printJob.deliveredAt && (
+              <CheckCircleIcon
+                weight="fill"
+                className="text-[13px] mb-px text-green-400"
+              />
+            )}
+            <p
+              className={`text-[11px] font-semibold
+		${job.printJob.deliveredAt && "text-green-400"}
+		`}
+            >
+              {job.person.facebook || job.person.instagram}
+            </p>
+          </div>
+        ))}
       </div>
     </div>
   )
