@@ -9,6 +9,7 @@ export const getPrintsFn = createServerFn({
   .validator(
     z.object({
       page: z.number().int().min(1).default(1),
+      showDelivered: z.boolean().default(false),
     }),
   )
-  .handler(({ data }) => getPrints(data.page))
+  .handler(({ data }) => getPrints(data.page, data.showDelivered))

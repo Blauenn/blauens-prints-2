@@ -1,6 +1,10 @@
 import PrintsList from "#/components/routes/prints/PrintsList"
 import InputField from "#/components/ui/field/InputField"
-import { MagnifyingGlassIcon, SlidersIcon } from "@phosphor-icons/react"
+import {
+  MagnifyingGlassIcon,
+  SlidersIcon,
+  SortAscendingIcon,
+} from "@phosphor-icons/react"
 import { createFileRoute } from "@tanstack/react-router"
 import { useState } from "react"
 
@@ -18,15 +22,27 @@ function RouteComponent() {
     <>
       {/* Search fields */}
       <div className="w-full flex items-stretch gap-2 mb-8">
-        {/* Filter button */}
-        <button
-          type="button"
-          onClick={() => console.log("Filter")}
-          className={buttonStyles}
-        >
-          <SlidersIcon weight="bold" className="text-xl" />
-          <p className="hidden md:block">Filters</p>
-        </button>
+        <div className="flex items-center gap-2">
+          {/* Filter button */}
+          <button
+            type="button"
+            onClick={() => console.log("Filter")}
+            className={buttonStyles}
+          >
+            <SlidersIcon weight="bold" className="text-xl" />
+            <p className="hidden md:block">Filters</p>
+          </button>
+
+          {/* Filter button */}
+          <button
+            type="button"
+            onClick={() => console.log("Sort")}
+            className={buttonStyles}
+          >
+            <SortAscendingIcon weight="bold" className="text-xl" />
+            <p className="hidden md:block">Sort</p>
+          </button>
+        </div>
 
         {/* Search field */}
         <InputField

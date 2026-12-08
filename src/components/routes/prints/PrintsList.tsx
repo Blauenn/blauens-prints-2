@@ -1,9 +1,12 @@
 import { usePrints } from "#/hooks/usePrints"
-import { Masonry } from "masonic"
+import { Masonry, useInfiniteLoader } from "masonic"
 import { useCallback } from "react"
 import PrintImage from "./PrintImage"
 
 export default function PrintsList() {
+  // Zustand stand-in
+  const showDelivered = true
+
   const {
     data,
     isPending,
@@ -11,9 +14,25 @@ export default function PrintsList() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = usePrints()
+  } = usePrints(showDelivered)
 
   const prints = data?.pages.flat() ?? []
+
+  // Filter out Wiwi prints: TEMPORARY
+  const printsNoWiwi = prints.filter((print) => print.category.id !== 1)
+
+  const loadMoreItems = useCallback(async () => {
+    if (hasNextPage && !isFetchingNextPage) {
+      await fetchNextPage()
+    }
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage])
+
+  const maybeLoadMore = useInfiniteLoader(loadMoreItems, {
+    isItemLoaded: (index, items) => index < items.length,
+    minimumBatchSize: 1,
+    threshold: 16,
+    totalItems: hasNextPage ? printsNoWiwi.length + 1 : printsNoWiwi.length,
+  })
 
   if (isPending) {
     return <p>Loading prints...</p>
@@ -22,22 +41,6 @@ export default function PrintsList() {
   if (isError) {
     return <p>Something went wrong.</p>
   }
-
-  const handleRender = useCallback(
-    (_startIndex: number, stopIndex: number) => {
-      if (
-        stopIndex >= prints.length - 1 &&
-        hasNextPage &&
-        !isFetchingNextPage
-      ) {
-        fetchNextPage()
-      }
-    },
-    [prints.length, hasNextPage, isFetchingNextPage, fetchNextPage],
-  )
-
-  // Filter out Wiwi prints: TEMPORARY
-  const printsNoWiwi = prints.filter((print) => print.category.id !== 1)
 
   return (
     <Masonry
@@ -48,7 +51,7 @@ export default function PrintsList() {
       columnGutter={8}
       rowGutter={8}
       itemKey={(print) => print.image.id}
-      onRender={handleRender}
+      onRender={maybeLoadMore}
     />
   )
 }

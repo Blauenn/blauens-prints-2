@@ -3,16 +3,16 @@ import { asc, sql, eq, desc, isNull } from "drizzle-orm"
 import { db } from "#/db"
 import { categories, images, people, printJobs } from "#/db/schema"
 
-type PrintJobWithRelations = {
-  printJob: typeof printJobs.$inferSelect
-  person: {
-    facebook: string | null
-    instagram: string | null
-  }
-  printLab: {
-    name: string
-  } | null
-}
+// type PrintJobWithRelations = {
+//   printJob: typeof printJobs.$inferSelect
+//   person: {
+//     facebook: string | null
+//     instagram: string | null
+//   }
+//   printLab: {
+//     name: string
+//   } | null
+// }
 
 export type PrintSummary = {
   image: {
@@ -40,10 +40,7 @@ export type PrintSummary = {
   }[]
 }
 
-export async function getPrints(
-  page: number = 1,
-  showDelivered: boolean = false,
-) {
+export async function getPrints(page: number = 1, showDelivered: boolean) {
   const pageSize = 30
   const offset = (page - 1) * pageSize
 

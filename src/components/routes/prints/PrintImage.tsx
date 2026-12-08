@@ -7,8 +7,18 @@ type Props = {
 }
 
 export default function PrintImage({ print }: Props) {
+  // Zustand stand-in
+  const deliveredFade = true
+
+  const allDelivered = print.printJobs.every(
+    (job) => job.printJob.deliveredAt !== null,
+  )
+
   return (
-    <div className="@container bg-surface text-foreground rounded-md overflow-hidden shadow-md shadow-surface/25 hover:scale-102 transition-all duration-200 cursor-pointer">
+    <div
+      className={`${deliveredFade && allDelivered && "opacity-40"}
+	  @container bg-surface text-foreground rounded-md overflow-hidden shadow-md shadow-surface/25 hover:scale-102 transition-all duration-200 cursor-pointer`}
+    >
       <div
         className={`w-full rounded-md ${
           print.image.width && print.image.height
@@ -19,7 +29,7 @@ export default function PrintImage({ print }: Props) {
         }`}
       >
         {/* Category + number */}
-        <div className="flex items-center justify-between opacity-25 px-2 py-1.5">
+        <div className="flex items-center justify-between opacity-50 px-2 py-1.5">
           <p className="text-[11px] font-semibold">
             <span className="hidden @[160px]:inline">
               {print.category.name}
@@ -48,17 +58,21 @@ export default function PrintImage({ print }: Props) {
       </div>
 
       {/* Names */}
-      <div className="flex flex-col px-2 py-2 opacity-75">
+      <div className="flex flex-col px-2 py-2">
         {print.printJobs.map((job) => (
-          <div key={job.printJob.personId} className="flex items-center gap-1">
+          <div
+            key={job.printJob.personId}
+            className={`${job.printJob.deliveredAt && "opacity-40"}
+	      flex items-center gap-1`}
+          >
             {job.printJob.deliveredAt && (
               <CheckCircleIcon
                 weight="fill"
-                className="text-[13px] mb-px text-green-400"
+                className="text-[13px] mb-px opacity-80 text-green-400"
               />
             )}
             <p
-              className={`text-[11px] font-semibold
+              className={`text-[11px] font-semibold opacity-80
 		${job.printJob.deliveredAt && "text-green-400"}
 		`}
             >
