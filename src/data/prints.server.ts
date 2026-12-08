@@ -25,6 +25,7 @@ export type PrintSummary = {
     number: number | null
   }
   category: {
+    id: number
     name: string
   }
   printJobs: {
@@ -73,6 +74,7 @@ export async function getPrints(
         number: images.number,
       },
       category: {
+        id: categories.id,
         name: categories.name,
       },
       printJobs: printPeople,

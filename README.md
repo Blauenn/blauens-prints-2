@@ -6,3 +6,4 @@
 - Zustand
 - Tailwind CSS
 - Phosphor Icons
+- Masonic

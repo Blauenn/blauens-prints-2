@@ -36,9 +36,13 @@ export default function PrintsList() {
     [prints.length, hasNextPage, isFetchingNextPage, fetchNextPage],
   )
 
+  // Filter out Wiwi prints: TEMPORARY
+  const printsNoWiwi = prints.filter((print) => print.category.id !== 1)
+
   return (
     <Masonry
-      items={prints}
+      // items={prints}
+      items={printsNoWiwi}
       render={({ data: print }) => <PrintImage print={print} />}
       columnWidth={150}
       columnGutter={8}

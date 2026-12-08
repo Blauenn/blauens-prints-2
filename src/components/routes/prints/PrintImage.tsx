@@ -1,3 +1,4 @@
+import { Categories } from "#/constants/categories"
 import type { getPrints } from "#/data/prints.server"
 import { CheckCircleIcon } from "@phosphor-icons/react"
 
@@ -7,7 +8,7 @@ type Props = {
 
 export default function PrintImage({ print }: Props) {
   return (
-    <div className="bg-surface text-foreground rounded-md overflow-hidden shadow-md shadow-surface/25 hover:scale-102 transition-all duration-200 cursor-pointer">
+    <div className="@container bg-surface text-foreground rounded-md overflow-hidden shadow-md shadow-surface/25 hover:scale-102 transition-all duration-200 cursor-pointer">
       <div
         className={`w-full rounded-md ${
           print.image.width && print.image.height
@@ -19,7 +20,14 @@ export default function PrintImage({ print }: Props) {
       >
         {/* Category + number */}
         <div className="flex items-center justify-between opacity-25 px-2 py-1.5">
-          <p className="text-[11px] font-semibold">{print.category.name}</p>
+          <p className="text-[11px] font-semibold">
+            <span className="hidden @[160px]:inline">
+              {print.category.name}
+            </span>
+            <span className="@[160px]:hidden">
+              {Categories[print.category.id - 1].name_short}
+            </span>
+          </p>
           <p className="text-[11px] font-semibold">{print.image.number}</p>
         </div>
 
