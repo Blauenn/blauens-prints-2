@@ -15,13 +15,13 @@ export default function DetailLine({
 }: Props) {
   return (
     <div
-      className={`flex items-center justify-between font-semibold ${className}`}
+      className={`flex items-center justify-between gap-4 font-semibold ${className}`}
     >
       <div className="flex items-center gap-3 opacity-50">
         {icon}
-        <p>{label}</p>
+        <p className="text-sm">{label}</p>
       </div>
-      <p className="text-end opacity-80">{value}</p>
+      <p className="text-sm text-end opacity-80">{value}</p>
     </div>
   )
 }

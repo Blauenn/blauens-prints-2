@@ -34,15 +34,17 @@ export default function PrintDetailsIdentical({ image, printJobs }: Props) {
   const isBeforeImageDate = (date: Date) =>
     image.datetimeOriginal != null && date < new Date(image.datetimeOriginal)
 
+  const iconSize = "text-xl"
+
   return (
     <div className="flex flex-col gap-2 bg-surface text-foreground rounded-md shadow-md p-5">
       {/* Print lab */}
       <div>
         <DetailLineStacked
-          icon={<PrinterIcon weight="duotone" className="text-2xl" />}
-          label="Print lab"
+          icon={<PrinterIcon weight="duotone" className="text-xl" />}
+          label="Print shop"
         >
-          <p className="text-xl font-black tracking-wide">
+          <p className="text-lg font-black tracking-wide">
             {firstJob.printLab?.name}
           </p>
         </DetailLineStacked>
@@ -52,14 +54,14 @@ export default function PrintDetailsIdentical({ image, printJobs }: Props) {
 
       {/* Paper size */}
       <DetailLine
-        icon={<FrameCornersIcon weight="duotone" className="text-2xl" />}
+        icon={<FrameCornersIcon weight="duotone" className={`${iconSize}`} />}
         label="Paper size"
         value={firstJob.printJob.size}
       />
 
       {/* Paper type */}
       <DetailLine
-        icon={<ImageIcon weight="duotone" className="text-2xl" />}
+        icon={<ImageIcon weight="duotone" className={`${iconSize}`} />}
         label="Paper type"
         value={firstJob.printJob.paperType}
       />
@@ -69,7 +71,7 @@ export default function PrintDetailsIdentical({ image, printJobs }: Props) {
       {/* Sent to lab date */}
       {sentToLabAtDate && (
         <DetailLine
-          icon={<BoxArrowUpIcon weight="duotone" className="text-2xl" />}
+          icon={<BoxArrowUpIcon weight="duotone" className={`${iconSize}`} />}
           label="Sent"
           value={
             isBeforeImageDate(sentToLabAtDate)
@@ -89,7 +91,7 @@ export default function PrintDetailsIdentical({ image, printJobs }: Props) {
       {/* Received from lab date */}
       {receivedFromLabAtDate && (
         <DetailLine
-          icon={<BoxArrowDownIcon weight="duotone" className="text-2xl" />}
+          icon={<BoxArrowDownIcon weight="duotone" className={`${iconSize}`} />}
           label="Received"
           value={
             isBeforeImageDate(receivedFromLabAtDate)

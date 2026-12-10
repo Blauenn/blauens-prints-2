@@ -50,20 +50,24 @@ export default function ImageDetails({ image }: Props) {
       })
     : "N/A"
 
+  const iconSize = "text-xl"
+
   return (
     <div className="flex flex-col gap-2 bg-surface text-foreground rounded-md shadow-md p-5">
       {/* Camera */}
       <div>
         <DetailLineStacked
-          icon={<CameraIcon weight="duotone" className="text-2xl" />}
-          label="Camera"
+          icon={<CameraIcon weight="duotone" className="text-xl" />}
+          label="Camera + lens"
         >
           <>
-            <p className="text-xl font-black tracking-wide">
+            <p className="text-md font-black tracking-wide">
               {cameraName} {cameraModel}
             </p>
             {lensModel !== "----" && (
-              <p className="text-md tracking-wide mt-1">{image.lensModel}</p>
+              <p className="text-sm tracking-wide mt-1 opacity-80">
+                {image.lensModel}
+              </p>
             )}
           </>
         </DetailLineStacked>
@@ -73,21 +77,21 @@ export default function ImageDetails({ image }: Props) {
 
       {/* Filename */}
       <DetailLine
-        icon={<FileTextIcon weight="duotone" className="text-2xl" />}
+        icon={<FileTextIcon weight="duotone" className={`${iconSize}`} />}
         label="File name"
         value={filename}
       />
 
       {/* Size/Dimensions */}
       <DetailLine
-        icon={<FrameCornersIcon weight="duotone" className="text-2xl" />}
+        icon={<FrameCornersIcon weight="duotone" className={`${iconSize}`} />}
         label="Size"
         value={`${width}x${height}px`}
       />
 
       {/* ISO */}
       <DetailLine
-        icon={<LightbulbIcon weight="duotone" className="text-2xl" />}
+        icon={<LightbulbIcon weight="duotone" className={`${iconSize}`} />}
         label="Sensitivity"
         value={`ISO ${iso}`}
         className="mt-3"
@@ -95,21 +99,21 @@ export default function ImageDetails({ image }: Props) {
 
       {/* Exposure time */}
       <DetailLine
-        icon={<TimerIcon weight="duotone" className="text-2xl" />}
+        icon={<TimerIcon weight="duotone" className={`${iconSize}`} />}
         label="Exposure time"
         value={`${shutterSpeed(Number(exposureTime))}s`}
       />
 
       {/* Aperture */}
       <DetailLine
-        icon={<ApertureIcon weight="duotone" className="text-2xl" />}
+        icon={<ApertureIcon weight="duotone" className={`${iconSize}`} />}
         label="Aperture"
         value={aperture ? `f/${aperture}` : "N/A"}
       />
 
       {/* Shot focal length */}
       <DetailLine
-        icon={<MountainsIcon weight="duotone" className="text-2xl" />}
+        icon={<MountainsIcon weight="duotone" className={`${iconSize}`} />}
         label="Focal length"
         value={shotFocalLength ? `${shotFocalLength}mm` : "N/A"}
       />
@@ -118,9 +122,9 @@ export default function ImageDetails({ image }: Props) {
       <DetailLine
         icon={
           flash ? (
-            <LightningIcon weight="duotone" className="text-2xl" />
+            <LightningIcon weight="duotone" className={`${iconSize}`} />
           ) : (
-            <LightningSlashIcon weight="duotone" className="text-2xl" />
+            <LightningSlashIcon weight="duotone" className={`${iconSize}`} />
           )
         }
         label="Flash"
@@ -131,7 +135,7 @@ export default function ImageDetails({ image }: Props) {
 
       {/* Captured date*/}
       <DetailLine
-        icon={<CalendarIcon weight="duotone" className="text-2xl" />}
+        icon={<CalendarIcon weight="duotone" className={`${iconSize}`} />}
         label="Captured date"
         value={`${capturedDate}`}
       />

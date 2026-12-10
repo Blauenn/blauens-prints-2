@@ -21,7 +21,7 @@ function RouteComponent() {
   if (!data) return <p>Print not found.</p>
 
   const image = data.image
-  const { keywords } = image
+  const { datetimeOriginal, keywords } = image
   const printJobs = data.printJobs
 
   function hasDifferentPrintDetails(printJobs: PrintJobDetails[]) {
@@ -42,22 +42,32 @@ function RouteComponent() {
   const hasDifferentDetails = hasDifferentPrintDetails(printJobs)
 
   return (
-    <div className="grid lg:grid-cols-2 gap-4">
+    <div className="grid sm:flex md:grid md:grid-cols-2  gap-4">
       {/* Image with category and number */}
-      <ImageCard image={image} />
+      <div className="basis-3/5 flex flex-col gap-4">
+        <ImageCard image={image} />
 
-      <div className="grid md:grid-cols-2 gap-4">
+        <div className="hidden sm:flex flex-col gap-4">
+          {/* Image technical details */}
+          <ImageDetails image={image} />
+        </div>
+      </div>
+
+      <div className="basis-2/5 flex flex-col gap-4">
         {/* Print recipients */}
         <PrintsRecipients
           printJobs={printJobs}
           hasDifferentDetails={hasDifferentDetails}
+          dateTimeOriginal={datetimeOriginal}
         />
 
         {/* Print details (All identical) */}
         <PrintDetailsIdentical image={image} printJobs={printJobs} />
 
-        {/* Image technical details */}
-        <ImageDetails image={image} />
+        <div className="sm:hidden flex flex-col gap-4">
+          {/* Image technical details */}
+          <ImageDetails image={image} />
+        </div>
 
         {/* Keywords */}
         {keywords && <ImageKeywords keywords={keywords} />}

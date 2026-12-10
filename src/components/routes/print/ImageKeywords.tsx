@@ -9,8 +9,8 @@ export default function ImageKeywords({ keywords }: Props) {
   return (
     <div className="bg-surface text-foreground rounded-md shadow-md p-5">
       <div className="flex items-center gap-3 font-semibold opacity-50 mb-4">
-        <BookBookmarkIcon className="text-2xl" />
-        <p>Keywords</p>
+        <BookBookmarkIcon className="text-xl" />
+        <p className="text-sm">Keywords</p>
       </div>
       <div className="flex flex-wrap gap-2">
         {keywords.map((keyword, index) => (

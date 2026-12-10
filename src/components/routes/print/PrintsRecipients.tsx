@@ -1,86 +1,58 @@
 import type { getPrintDetails } from "#/data/prints.server"
-import {
-  CheckCircleIcon,
-  EnvelopeIcon,
-  XCircleIcon,
-} from "@phosphor-icons/react"
+import { PackageIcon } from "@phosphor-icons/react"
+import DetailLineStacked from "./DetailLineStacked"
+import PrintRecipientCard from "./PrintRecipientCard"
+import { Masonry } from "masonic"
 
 type PrintDetails = NonNullable<Awaited<ReturnType<typeof getPrintDetails>>>
 
 type Props = {
   printJobs: PrintDetails["printJobs"]
   hasDifferentDetails: boolean
+  dateTimeOriginal: string | null
 }
 
 export default function PrintsRecipients({
   printJobs,
   hasDifferentDetails,
+  dateTimeOriginal,
 }: Props) {
+  const sortedPrintJobs = printJobs.toSorted(
+    (a, b) =>
+      Number(!!a.printJob.deliveredAt) - Number(!!b.printJob.deliveredAt),
+  )
+
+  const allDelivered = printJobs.every(
+    (job) => job.printJob.deliveredAt !== null,
+  )
+
   return (
-    <div className="flex flex-col gap-3">
-      {printJobs.map((job) => {
-        const { deliveredAt, receivedFromLabAt, sentToLabAt } = job.printJob
+    <div className="bg-surface rounded-md shadow-md px-4 py-6">
+      <div className="ml-1 text-foreground mb-4">
+        <DetailLineStacked
+          icon={<PackageIcon weight="duotone" className="text-xl" />}
+          label="Print deliveries"
+        >
+          <p className="text-lg font-black tracking-wide"></p>
+        </DetailLineStacked>
+      </div>
 
-        let status
-
-        if (deliveredAt) {
-          const deliveredDate = new Date(deliveredAt).toLocaleDateString()
-
-          status = (
-            <div className="flex items-center gap-3 mb-2 text-green-600 font-semibold opacity-50">
-              <CheckCircleIcon weight="fill" className="text-xl" />
-              <div className="w-full flex items-center justify-between">
-                <p>Delivered</p>
-                <p>{deliveredDate}</p>
-              </div>
-            </div>
-          )
-        } else if (receivedFromLabAt || sentToLabAt) {
-          status = (
-            <div className="flex items-center gap-3 mb-2 text-foreground font-semibold opacity-50">
-              <EnvelopeIcon weight="duotone" className="text-2xl" />
-              <p>Not yet delivered</p>
-            </div>
-          )
-        } else {
-          status = (
-            <div className="flex items-center gap-3 mb-2 text-red-400 font-semibold opacity-50">
-              <XCircleIcon weight="fill" className="text-xl" />
-              <p>Not yet printed</p>
-            </div>
-          )
-        }
-
-        return (
-          <div
-            key={job.printJob.id}
-            className="flex flex-col gap-0.5 bg-surface text-foreground rounded-md shadow-md p-5"
-          >
-            {/* Delivery status */}
-            {status}
-
-            {/* Person */}
-            <h1 className="text-2xl font-black">
-              {job.person.facebook ?? job.person.instagram}
-            </h1>
-
-            {/* Print information */}
-            {hasDifferentDetails && (
-              <div className="flex flex-wrap gap-2 text-[12px] mt-4">
-                <p className="bg-foreground text-surface font-semibold rounded-md px-2 py-1">
-                  {job.printLab?.name}
-                </p>
-                <p className="bg-foreground text-surface font-semibold rounded-md px-2 py-1">
-                  {job.printJob.size}
-                </p>
-                <p className="bg-foreground text-surface font-semibold rounded-md px-2 py-1">
-                  {job.printJob.paperType}
-                </p>
-              </div>
-            )}
-          </div>
-        )
-      })}
+      <Masonry
+        items={sortedPrintJobs}
+        render={({ data: job }) => (
+          <PrintRecipientCard
+            job={job}
+            printJobs={printJobs}
+            hasDifferentDetails={hasDifferentDetails}
+            dateTimeOriginal={dateTimeOriginal}
+            allDelivered={allDelivered}
+          />
+        )}
+        columnWidth={220}
+        columnGutter={16}
+        rowGutter={printJobs.length > 1 ? 16 : 0}
+        itemKey={(job) => job.printJob.id}
+      />
     </div>
   )
 }
