@@ -41,7 +41,7 @@ export default function PrintsViewSettings({ className }: Props) {
 
         {/* Dim delivered */}
         <CheckboxField
-          label="Slightly dim delivered"
+          label="Dim delivered"
           checked={dimDelivered}
           onChange={setDimDelivered}
           disabled={!showDelivered}

@@ -11,6 +11,8 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrintsRouteImport } from './routes/prints'
+import { Route as PrintsIndexRouteImport } from './routes/prints/index'
+import { Route as PrintsIdRouteImport } from './routes/prints/$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -22,31 +24,46 @@ const PrintsRoute = PrintsRouteImport.update({
   path: '/prints',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PrintsIndexRoute = PrintsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PrintsRoute,
+} as any)
+const PrintsIdRoute = PrintsIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => PrintsRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/prints': typeof PrintsRoute
+  '/prints': typeof PrintsRouteWithChildren
+  '/prints/$id': typeof PrintsIdRoute
+  '/prints/': typeof PrintsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/prints': typeof PrintsRoute
+  '/prints/$id': typeof PrintsIdRoute
+  '/prints': typeof PrintsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/prints': typeof PrintsRoute
+  '/prints': typeof PrintsRouteWithChildren
+  '/prints/$id': typeof PrintsIdRoute
+  '/prints/': typeof PrintsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/prints'
+  fullPaths: '/' | '/prints' | '/prints/$id' | '/prints/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/prints'
-  id: '__root__' | '/' | '/prints'
+  to: '/' | '/prints/$id' | '/prints'
+  id: '__root__' | '/' | '/prints' | '/prints/$id' | '/prints/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  PrintsRoute: typeof PrintsRoute
+  PrintsRoute: typeof PrintsRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -65,12 +82,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrintsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/prints/': {
+      id: '/prints/'
+      path: '/'
+      fullPath: '/prints/'
+      preLoaderRoute: typeof PrintsIndexRouteImport
+      parentRoute: typeof PrintsRoute
+    }
+    '/prints/$id': {
+      id: '/prints/$id'
+      path: '/$id'
+      fullPath: '/prints/$id'
+      preLoaderRoute: typeof PrintsIdRouteImport
+      parentRoute: typeof PrintsRoute
+    }
   }
 }
 
+interface PrintsRouteChildren {
+  PrintsIdRoute: typeof PrintsIdRoute
+  PrintsIndexRoute: typeof PrintsIndexRoute
+}
+
+const PrintsRouteChildren: PrintsRouteChildren = {
+  PrintsIdRoute: PrintsIdRoute,
+  PrintsIndexRoute: PrintsIndexRoute,
+}
+
+const PrintsRouteWithChildren =
+  PrintsRoute._addFileChildren(PrintsRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  PrintsRoute: PrintsRoute,
+  PrintsRoute: PrintsRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

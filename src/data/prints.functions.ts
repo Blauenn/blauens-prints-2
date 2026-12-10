@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start"
 import { z } from "zod"
 
-import { getPrints } from "./prints.server"
+import { getPrintDetails, getPrints } from "./prints.server"
 
 export const getPrintsFn = createServerFn({
   method: "GET",
@@ -13,3 +13,9 @@ export const getPrintsFn = createServerFn({
     }),
   )
   .handler(({ data }) => getPrints(data.page, data.showDelivered))
+
+export const getPrintDetailsFn = createServerFn({
+  method: "GET",
+})
+  .validator(z.number().int().positive())
+  .handler(({ data }) => getPrintDetails(data))

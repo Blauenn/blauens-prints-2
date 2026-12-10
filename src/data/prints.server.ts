@@ -1,18 +1,7 @@
 import { asc, sql, eq, desc, isNull } from "drizzle-orm"
 
 import { db } from "#/db"
-import { categories, images, people, printJobs } from "#/db/schema"
-
-// type PrintJobWithRelations = {
-//   printJob: typeof printJobs.$inferSelect
-//   person: {
-//     facebook: string | null
-//     instagram: string | null
-//   }
-//   printLab: {
-//     name: string
-//   } | null
-// }
+import { categories, images, people, printJobs, printLabs } from "#/db/schema"
 
 export type PrintSummary = {
   image: {
@@ -85,4 +74,55 @@ export async function getPrints(page: number = 1, showDelivered: boolean) {
     .orderBy(desc(images.datetimeOriginal), asc(images.id))
     .limit(pageSize)
     .offset(offset)
+}
+
+export type PrintJobDetails = {
+  printJob: typeof printJobs.$inferSelect
+  person: typeof people.$inferSelect
+  printLab: typeof printLabs.$inferSelect | null
+}
+
+export async function getPrintDetails(imageId: number) {
+  const printJobsWithRelations = sql<PrintJobDetails[]>`
+    json_agg(
+      json_build_object(
+	'printJob', json_build_object(
+	    'id', ${printJobs.id},
+	    'printLabId', ${printJobs.printLabId},
+	    'size', ${printJobs.size},
+	    'paperType', ${printJobs.paperType},
+	    'sentToLabAt', ${printJobs.sentToLabAt},
+	    'receivedFromLabAt', ${printJobs.receivedFromLabAt},
+	    'deliveredAt', ${printJobs.deliveredAt}
+	),
+        'person', to_jsonb(${people}),
+        'printLab', CASE
+          WHEN ${printLabs.id} IS NOT NULL
+          THEN to_jsonb(${printLabs})
+          ELSE NULL
+        END
+      )
+    )
+  `
+
+  const [result] = await db
+    .select({
+      image: images,
+      printJobs: printJobsWithRelations,
+    })
+    .from(printJobs)
+    .innerJoin(images, eq(printJobs.imageId, images.id))
+    .innerJoin(people, eq(printJobs.personId, people.id))
+    .leftJoin(printLabs, eq(printJobs.printLabId, printLabs.id))
+    .where(eq(printJobs.imageId, imageId))
+    .groupBy(images.id)
+
+  if (!result) return null
+
+  return {
+    image: {
+      ...result.image,
+    },
+    printJobs: result.printJobs,
+  }
 }

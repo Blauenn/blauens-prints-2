@@ -1,0 +1,27 @@
+import type { ReactNode } from "react"
+
+type Props = {
+  icon: ReactNode
+  label: string
+  value: ReactNode
+  className?: string
+}
+
+export default function DetailLine({
+  icon,
+  label,
+  value,
+  className = "",
+}: Props) {
+  return (
+    <div
+      className={`flex items-center justify-between font-semibold ${className}`}
+    >
+      <div className="flex items-center gap-3 opacity-50">
+        {icon}
+        <p>{label}</p>
+      </div>
+      <p className="text-end opacity-80">{value}</p>
+    </div>
+  )
+}
