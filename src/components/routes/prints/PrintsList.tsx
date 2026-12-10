@@ -3,6 +3,7 @@ import { Masonry, useInfiniteLoader } from "masonic"
 import { useCallback } from "react"
 import PrintImage from "./PrintImage"
 import { usePrintsStore } from "#/stores/usePrintsStore"
+import PrintsListSkeleton from "./skeletons/PrintsListSkeleton"
 
 export default function PrintsList() {
   const showDelivered = usePrintsStore((state) => state.showDelivered)
@@ -35,7 +36,7 @@ export default function PrintsList() {
   })
 
   if (isPending) {
-    return <p>Loading prints...</p>
+    return <PrintsListSkeleton />
   }
 
   if (isError) {
