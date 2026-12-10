@@ -3,7 +3,7 @@ import type { ReactNode } from "react"
 type Props = {
   icon: ReactNode
   label: string
-  children: ReactNode
+  children?: ReactNode
 }
 
 export default function DetailLineStacked({ icon, label, children }: Props) {

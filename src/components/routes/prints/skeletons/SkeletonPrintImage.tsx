@@ -3,7 +3,7 @@ type Props = {
   imageOnly?: boolean
 }
 
-export default function PrintImageSkeleton({
+export default function SkeletonPrintImage({
   aspectRatio,
   imageOnly = false,
 }: Props) {

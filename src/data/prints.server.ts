@@ -86,16 +86,21 @@ export async function getPrintDetails(imageId: number) {
   const printJobsWithRelations = sql<PrintJobDetails[]>`
     json_agg(
       json_build_object(
-	'printJob', json_build_object(
-	    'id', ${printJobs.id},
-	    'printLabId', ${printJobs.printLabId},
-	    'size', ${printJobs.size},
-	    'paperType', ${printJobs.paperType},
-	    'sentToLabAt', ${printJobs.sentToLabAt},
-	    'receivedFromLabAt', ${printJobs.receivedFromLabAt},
-	    'deliveredAt', ${printJobs.deliveredAt}
-	),
-        'person', to_jsonb(${people}),
+        'printJob', json_build_object(
+          'id', ${printJobs.id},
+          'printLabId', ${printJobs.printLabId},
+          'size', ${printJobs.size},
+          'paperType', ${printJobs.paperType},
+          'sentToLabAt', ${printJobs.sentToLabAt},
+          'receivedFromLabAt', ${printJobs.receivedFromLabAt},
+          'deliveredAt', ${printJobs.deliveredAt}
+        ),
+        'person', json_build_object(
+          'id', ${people.id},
+          'facebook', ${people.facebook},
+          'facebookHandle', ${people.facebookHandle},
+          'instagram', ${people.instagram}
+        ),
         'printLab', CASE
           WHEN ${printLabs.id} IS NOT NULL
           THEN to_jsonb(${printLabs})

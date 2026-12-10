@@ -1,8 +1,8 @@
 import type { getPrintDetails } from "#/data/prints.server"
 import {
   ApertureIcon,
-  CalendarIcon,
   CameraIcon,
+  ClockIcon,
   FileTextIcon,
   FrameCornersIcon,
   LightbulbIcon,
@@ -135,7 +135,7 @@ export default function ImageDetails({ image }: Props) {
 
       {/* Captured date*/}
       <DetailLine
-        icon={<CalendarIcon weight="duotone" className={`${iconSize}`} />}
+        icon={<ClockIcon weight="duotone" className={`${iconSize}`} />}
         label="Captured date"
         value={`${capturedDate}`}
       />

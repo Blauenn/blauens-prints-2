@@ -1,7 +1,7 @@
 import { useState } from "react"
-import PrintImageSkeleton from "./PrintImageSkeleton"
+import SkeletonPrintImage from "./SkeletonPrintImage"
 
-export default function PrintsListSkeleton() {
+export default function SkeletonPrintsList() {
   const aspectRatios = [2 / 3, 3 / 2, 1, 4 / 5, 3 / 4]
 
   const [skeletons] = useState(() =>
@@ -13,10 +13,10 @@ export default function PrintsListSkeleton() {
   )
 
   return (
-    <div className="columns-2 gap-2">
+    <div className="columns-[150px] gap-2">
       {skeletons.map((item) => (
         <div key={item.id} className="mb-2 break-inside-avoid">
-          <PrintImageSkeleton aspectRatio={item.aspectRatio} />
+          <SkeletonPrintImage aspectRatio={item.aspectRatio} />
         </div>
       ))}
     </div>

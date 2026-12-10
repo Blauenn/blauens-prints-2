@@ -27,14 +27,14 @@ export default function PrintsRecipients({
   )
 
   return (
-    <div className="bg-surface rounded-md shadow-md px-4 py-6">
+    <div
+      className={`bg-surface rounded-md shadow-md px-4 ${printJobs.length > 1 ? "pt-6 pb-2" : "py-6"}`}
+    >
       <div className="ml-1 text-foreground mb-4">
         <DetailLineStacked
           icon={<PackageIcon weight="duotone" className="text-xl" />}
           label="Print deliveries"
-        >
-          <p className="text-lg font-black tracking-wide"></p>
-        </DetailLineStacked>
+        />
       </div>
 
       <Masonry
