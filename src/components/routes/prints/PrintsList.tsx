@@ -1,12 +1,14 @@
 import { usePrints } from "#/hooks/usePrints"
 import { Masonry, useInfiniteLoader } from "masonic"
-import { useCallback } from "react"
+import { useCallback, useEffect } from "react"
 import PrintImage from "./PrintImage"
 import { usePrintsStore } from "#/stores/usePrintsStore"
 import SkeletonPrintsList from "./skeletons/SkeletonPrintsList"
+import { usePrintsSearch } from "#/stores/usePrintsSearch"
 
 export default function PrintsList() {
   const showDelivered = usePrintsStore((state) => state.showDelivered)
+  const searchQuery = usePrintsSearch((state) => state.searchQuery)
 
   const {
     data,
@@ -20,19 +22,28 @@ export default function PrintsList() {
   const prints = data?.pages.flat() ?? []
 
   // Filter out Wiwi prints: TEMPORARY
-  const printsNoWiwi = prints.filter((print) => print.category.id !== 1)
+  // const printsNoWiwi = prints.filter((print) => print.category.id !== 1)
 
-  const loadMoreItems = useCallback(async () => {
-    if (hasNextPage && !isFetchingNextPage) {
-      await fetchNextPage()
+  const filteredPrints = prints.filter((print) => {
+    const query = searchQuery.trim().toLowerCase()
+
+    if (!query) {
+      return true
     }
-  }, [hasNextPage, isFetchingNextPage, fetchNextPage])
 
-  const maybeLoadMore = useInfiniteLoader(loadMoreItems, {
-    isItemLoaded: (index, items) => index < items.length,
-    minimumBatchSize: 1,
-    threshold: 16,
-    totalItems: hasNextPage ? printsNoWiwi.length + 1 : printsNoWiwi.length,
+    return (
+      print.image.number.toString().includes(query) ||
+      print.image.filename.toLowerCase().includes(query) ||
+      print.image.keywords?.some((keyword) =>
+        keyword.toLowerCase().includes(query),
+      ) ||
+      print.category.name.toLowerCase().includes(query) ||
+      print.printJobs.some(
+        (job) =>
+          job.person.facebook?.toLowerCase().includes(query) ||
+          job.person.instagram?.toLowerCase().includes(query),
+      )
+    )
   })
 
   if (isPending) {
@@ -43,16 +54,35 @@ export default function PrintsList() {
     return <p>Something went wrong.</p>
   }
 
+  // Load more when user scrolls to the end of the page...
+  // instead of checking the numbers of items in the array.
+  useEffect(() => {
+    function handleScroll() {
+      const isNearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 200
+
+      if (isNearBottom && hasNextPage && !isFetchingNextPage) {
+        fetchNextPage()
+      }
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+    }
+  }, [hasNextPage, isFetchingNextPage, fetchNextPage])
+
   return (
     <Masonry
-      key={showDelivered ? "with-delivered" : "without-delivered"}
-      items={printsNoWiwi}
+      key={`${showDelivered}-${searchQuery}`}
+      items={filteredPrints}
       render={({ data: print }) => <PrintImage print={print} />}
       columnWidth={150}
       columnGutter={8}
       rowGutter={8}
       itemKey={(print) => print.image.id}
-      onRender={maybeLoadMore}
     />
   )
 }

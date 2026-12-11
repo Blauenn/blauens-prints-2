@@ -14,8 +14,8 @@ export default function SkeletonPrintsList() {
 
   return (
     <div className="columns-[150px] gap-2">
-      {skeletons.map((item) => (
-        <div key={item.id} className="mb-2 break-inside-avoid">
+      {skeletons.map((item, index) => (
+        <div key={index} className="mb-2 break-inside-avoid">
           <SkeletonPrintImage aspectRatio={item.aspectRatio} />
         </div>
       ))}

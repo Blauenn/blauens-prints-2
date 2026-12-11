@@ -58,6 +58,7 @@ export async function getPrints(page: number = 1, showDelivered: boolean) {
         width: images.width,
         height: images.height,
         number: images.number,
+        keywords: images.keywords,
       },
       category: {
         id: categories.id,

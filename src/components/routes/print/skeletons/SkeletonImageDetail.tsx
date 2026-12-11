@@ -20,14 +20,8 @@ export default function SkeletonImageDetails() {
 
       <HorizontalLine className="my-3" />
 
-      {/* Filename */}
-      <SkeletonDetailLine />
-
-      {/* Dimensions */}
-      <SkeletonDetailLine />
-
       {/* ISO */}
-      <SkeletonDetailLine className="mt-3" />
+      <SkeletonDetailLine />
 
       {/* Exposure time */}
       <SkeletonDetailLine />
@@ -39,6 +33,14 @@ export default function SkeletonImageDetails() {
       <SkeletonDetailLine />
 
       {/* Flash */}
+      <SkeletonDetailLine />
+
+      <HorizontalLine className="my-2" />
+
+      {/* Filename */}
+      <SkeletonDetailLine />
+
+      {/* Dimensions */}
       <SkeletonDetailLine />
 
       <HorizontalLine className="my-2" />

@@ -37,22 +37,32 @@ export default function PrintsRecipients({
         />
       </div>
 
-      <Masonry
-        items={sortedPrintJobs}
-        render={({ data: job }) => (
-          <PrintRecipientCard
-            job={job}
-            printJobs={printJobs}
-            hasDifferentDetails={hasDifferentDetails}
-            dateTimeOriginal={dateTimeOriginal}
-            allDelivered={allDelivered}
-          />
-        )}
-        columnWidth={220}
-        columnGutter={16}
-        rowGutter={printJobs.length > 1 ? 16 : 0}
-        itemKey={(job) => job.printJob.id}
-      />
+      {printJobs.length > 1 ? (
+        <Masonry
+          items={sortedPrintJobs}
+          render={({ data: job }) => (
+            <PrintRecipientCard
+              job={job}
+              printJobs={printJobs}
+              hasDifferentDetails={hasDifferentDetails}
+              dateTimeOriginal={dateTimeOriginal}
+              allDelivered={allDelivered}
+            />
+          )}
+          columnWidth={220}
+          columnGutter={16}
+          rowGutter={16}
+          itemKey={(job) => job.printJob.id}
+        />
+      ) : (
+        <PrintRecipientCard
+          job={sortedPrintJobs[0]}
+          printJobs={printJobs}
+          hasDifferentDetails={hasDifferentDetails}
+          dateTimeOriginal={dateTimeOriginal}
+          allDelivered={allDelivered}
+        />
+      )}
     </div>
   )
 }

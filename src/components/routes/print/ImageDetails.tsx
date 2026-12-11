@@ -75,26 +75,11 @@ export default function ImageDetails({ image }: Props) {
 
       <HorizontalLine className="my-3" />
 
-      {/* Filename */}
-      <DetailLine
-        icon={<FileTextIcon weight="duotone" className={`${iconSize}`} />}
-        label="File name"
-        value={filename}
-      />
-
-      {/* Size/Dimensions */}
-      <DetailLine
-        icon={<FrameCornersIcon weight="duotone" className={`${iconSize}`} />}
-        label="Size"
-        value={`${width}x${height}px`}
-      />
-
       {/* ISO */}
       <DetailLine
         icon={<LightbulbIcon weight="duotone" className={`${iconSize}`} />}
         label="Sensitivity"
         value={`ISO ${iso}`}
-        className="mt-3"
       />
 
       {/* Exposure time */}
@@ -129,6 +114,22 @@ export default function ImageDetails({ image }: Props) {
         }
         label="Flash"
         value={flash ? "Fired" : "Not fired"}
+      />
+
+      <HorizontalLine className="my-2" />
+
+      {/* Filename */}
+      <DetailLine
+        icon={<FileTextIcon weight="duotone" className={`${iconSize}`} />}
+        label="File name"
+        value={filename}
+      />
+
+      {/* Size/Dimensions */}
+      <DetailLine
+        icon={<FrameCornersIcon weight="duotone" className={`${iconSize}`} />}
+        label="Size"
+        value={`${width}x${height}px`}
       />
 
       <HorizontalLine className="my-2" />

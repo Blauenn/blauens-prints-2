@@ -5,6 +5,7 @@ type PrintsState = {
   showDelivered: boolean
   dimDelivered: boolean
   imageOnly: boolean
+
   setShowDelivered: (value: boolean) => void
   setDimDelivered: (value: boolean) => void
   setImageOnly: (value: boolean) => void
