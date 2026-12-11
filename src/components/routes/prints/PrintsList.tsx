@@ -4,7 +4,7 @@ import { usePrintsStore } from "#/stores/usePrintsStore"
 import SkeletonPrintsList from "./skeletons/SkeletonPrintsList"
 import { usePrintsSearch } from "#/stores/usePrintsSearch"
 import { mergePrints } from "#/utils/mergePrints"
-import { SmileySadIcon } from "@phosphor-icons/react"
+import { SmileySadIcon, SpinnerIcon } from "@phosphor-icons/react"
 import { useDebounce } from "#/hooks/prints/search/useDebounce"
 import { useDiscoveredPrints } from "#/hooks/prints/search/useDiscoveredPrints"
 import { useNormalPrints } from "#/hooks/prints/search/useNormalPrints"
@@ -129,14 +129,25 @@ export default function PrintsList() {
   }
 
   return (
-    <Masonry
-      key={`${showDelivered}-${debouncedSearchQuery}`}
-      items={displayedPrints}
-      render={({ data: print }) => <PrintImage print={print} />}
-      columnWidth={152}
-      columnGutter={8}
-      rowGutter={8}
-      itemKey={(print) => print.image.id}
-    />
+    <>
+      <Masonry
+        key={`${showDelivered}-${debouncedSearchQuery}`}
+        items={displayedPrints}
+        render={({ data: print }) => <PrintImage print={print} />}
+        columnWidth={152}
+        columnGutter={8}
+        rowGutter={8}
+        itemKey={(print) => print.image.id}
+      />
+
+      {isFetchingNextPage && (
+        <div className="flex items-center justify-center mt-12">
+          <div className="flex flex-col gap-4 items-center">
+            <SpinnerIcon size={32} weight="bold" className="animate-spin" />
+            <p className="font-semibold">Loading more prints...</p>
+          </div>
+        </div>
+      )}
+    </>
   )
 }
