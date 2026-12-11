@@ -3,19 +3,11 @@ import type { getPrintDetails } from "#/data/prints.server"
 
 type Props = {
   image: NonNullable<Awaited<ReturnType<typeof getPrintDetails>>>["image"]
+  verticalImage: boolean
 }
 
-export default function ImageCard({ image }: Props) {
-  const { categoryId, number, thumbnailUrl, imageUrl, width, height } = image
-
-  let verticalImage = true
-  if (width && height) {
-    if (width < height) {
-      verticalImage = true
-    } else {
-      verticalImage = false
-    }
-  }
+export default function ImageCard({ image, verticalImage }: Props) {
+  const { categoryId, number, thumbnailUrl, imageUrl } = image
 
   return (
     <div className="w-full flex justify-center">

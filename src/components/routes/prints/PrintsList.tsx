@@ -79,7 +79,7 @@ export default function PrintsList() {
       key={`${showDelivered}-${searchQuery}`}
       items={filteredPrints}
       render={({ data: print }) => <PrintImage print={print} />}
-      columnWidth={150}
+      columnWidth={152}
       columnGutter={8}
       rowGutter={8}
       itemKey={(print) => print.image.id}

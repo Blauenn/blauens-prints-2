@@ -12,7 +12,7 @@ type Props = {
 }
 
 export default function PrintInfo({ image, printJobs }: Props) {
-  const { datetimeOriginal, keywords } = image
+  const { datetimeOriginal, width, height, keywords } = image
 
   function hasDifferentPrintDetails(printJobs: PrintJobDetails[]) {
     const first = printJobs[0]
@@ -31,8 +31,17 @@ export default function PrintInfo({ image, printJobs }: Props) {
 
   const hasDifferentDetails = hasDifferentPrintDetails(printJobs)
 
+  let verticalImage = true
+  if (width && height) {
+    if (width < height) {
+      verticalImage = true
+    } else {
+      verticalImage = false
+    }
+  }
+
   // Components to be rendered
-  const imageCard = <ImageCard image={image} />
+  const imageCard = <ImageCard image={image} verticalImage={verticalImage} />
   const recipients = (
     <PrintsRecipients
       printJobs={printJobs}
@@ -60,34 +69,97 @@ export default function PrintInfo({ image, printJobs }: Props) {
         {imageKeywords}
       </div>
 
-      {/* SM */}
-      <div className="hidden sm:flex lg:hidden gap-3">
-        <div className="basis-5/12 flex flex-col gap-3">
-          {imageCard}
-          {imageKeywords}
-        </div>
+      {verticalImage ? (
+        <>
+          {/* SM */}
+          <div className="hidden sm:flex md:hidden gap-3">
+            <div className="basis-[60%] flex flex-col gap-3">
+              {imageCard}
+              {imageKeywords}
+            </div>
 
-        <div className="basis-7/12 flex flex-col gap-3">
-          {recipients}
-          {printDetails}
-          {imageDetails}
-        </div>
-      </div>
+            <div className="basis-[40%] flex flex-col gap-3">
+              {recipients}
+              {printDetails}
+              {imageDetails}
+            </div>
+          </div>
 
-      {/* LG */}
-      <div className="hidden lg:flex gap-4">
-        <div className="basis-1/3 flex flex-col gap-4">{imageCard}</div>
+          {/* MD */}
+          <div className="hidden md:flex lg:hidden gap-3">
+            <div className="basis-1/2 flex flex-col gap-3">
+              {imageCard}
+              {imageKeywords}
+            </div>
 
-        <div className="basis-1/3 flex flex-col gap-4">
-          {recipients}
-          {printDetails}
-        </div>
+            <div className="basis-1/2 flex flex-col gap-3">
+              {recipients}
+              {printDetails}
+              {imageDetails}
+            </div>
+          </div>
 
-        <div className="basis-1/3 flex flex-col gap-4">
-          {imageDetails}
-          {imageKeywords}
-        </div>
-      </div>
+          {/* LG */}
+          <div className="hidden lg:flex gap-4">
+            <div className="basis-[40%] xl:basis-[36%] flex flex-col gap-4">
+              {imageCard}
+            </div>
+
+            <div className="basis-[30%] xl:basis-[32%] flex flex-col gap-4">
+              {recipients}
+              {printDetails}
+            </div>
+
+            <div className="basis-[30%] xl:basis-[32%] flex flex-col gap-4">
+              {imageDetails}
+              {imageKeywords}
+            </div>
+          </div>
+        </>
+      ) : (
+        <>
+          {/* Horizontal image */}
+          {/* SM */}
+          <div className="hidden sm:flex flex-col md:hidden gap-3">
+            <div className="basis-[60%] flex flex-col gap-3">{imageCard}</div>
+
+            <div className="basis-[40%] flex flex-col gap-3">
+              {recipients}
+              {printDetails}
+              {imageDetails}
+              {imageKeywords}
+            </div>
+          </div>
+
+          {/* MD */}
+          <div className="hidden md:flex xl:hidden gap-3">
+            <div className="basis-[60%] flex flex-col gap-3">
+              {imageCard}
+              {recipients}
+              {imageKeywords}
+            </div>
+
+            <div className="basis-[40%] flex flex-col gap-3">
+              {printDetails}
+              {imageDetails}
+            </div>
+          </div>
+
+          {/* XL */}
+          <div className="hidden xl:flex gap-4">
+            <div className="basis-[60%] flex flex-col gap-4">
+              {imageCard}
+              {recipients}
+            </div>
+
+            <div className="basis-[40%] flex flex-col gap-4">
+              {printDetails}
+              {imageDetails}
+              {imageKeywords}
+            </div>
+          </div>
+        </>
+      )}
     </>
   )
 }
