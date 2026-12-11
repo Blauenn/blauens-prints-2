@@ -12,11 +12,29 @@ import { useSearchExistingIds } from "#/hooks/prints/search/useSearchExistingIds
 import { usePrints } from "#/hooks/prints/usePrints"
 import { useDiscoveredPrintsSync } from "#/hooks/prints/search/useDiscoveredPrintsSync"
 import { useEffect } from "react"
+import { useNavigate } from "@tanstack/react-router"
 
 export default function PrintsList() {
-  const showDelivered = usePrintsStore((state) => state.showDelivered)
   const searchQuery = usePrintsSearch((state) => state.searchQuery)
+  const isInitialized = usePrintsSearch((state) => state.isInitialized)
+
+  const showDelivered = usePrintsStore((state) => state.showDelivered)
   const debouncedSearchQuery = useDebounce(searchQuery, 400)
+
+  const navigate = useNavigate({ from: "/prints" })
+
+  // Update search values from URL params.
+  useEffect(() => {
+    if (!isInitialized || debouncedSearchQuery !== searchQuery) return
+
+    navigate({
+      search: (prev) => ({
+        ...prev,
+        search: debouncedSearchQuery || undefined,
+      }),
+      replace: true,
+    })
+  }, [debouncedSearchQuery, navigate, isInitialized])
 
   const { data: discoveredPrints = [] } = useDiscoveredPrints(showDelivered)
 

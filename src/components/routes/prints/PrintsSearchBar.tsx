@@ -3,7 +3,11 @@ import PrintsViewSettings from "./PrintsMenu/PrintsViewSettings"
 import InputField from "#/components/ui/field/InputField"
 import { usePrintsSearch } from "#/stores/usePrintsSearch"
 
-export default function PrintsSearchBar() {
+type Props = {
+  initialValue: string
+}
+
+export default function PrintsSearchBar({ initialValue }: Props) {
   const searchQuery = usePrintsSearch((state) => state.searchQuery)
   const setSearchQuery = usePrintsSearch((state) => state.setSearchQuery)
 
@@ -31,7 +35,7 @@ export default function PrintsSearchBar() {
 
       {/* Search field */}
       <InputField
-        value={searchQuery}
+        value={searchQuery || initialValue}
         setValue={setSearchQuery}
         placeholder="Search for prints..."
         name="prints-search"
