@@ -46,14 +46,6 @@ export default function PrintsList() {
     )
   })
 
-  if (isPending) {
-    return <SkeletonPrintsList />
-  }
-
-  if (isError) {
-    return <p>Something went wrong.</p>
-  }
-
   // Load more when user scrolls to the end of the page...
   // instead of checking the numbers of items in the array.
   useEffect(() => {
@@ -73,6 +65,14 @@ export default function PrintsList() {
       window.removeEventListener("scroll", handleScroll)
     }
   }, [hasNextPage, isFetchingNextPage, fetchNextPage])
+
+  if (isPending) {
+    return <SkeletonPrintsList />
+  }
+
+  if (isError) {
+    return <p>Something went wrong.</p>
+  }
 
   return (
     <Masonry
