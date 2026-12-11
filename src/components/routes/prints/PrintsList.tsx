@@ -1,42 +1,34 @@
-import { usePrints } from "#/hooks/usePrints"
 import { Masonry } from "masonic"
-import { useEffect, useState } from "react"
 import PrintImage from "./PrintImage"
 import { usePrintsStore } from "#/stores/usePrintsStore"
 import SkeletonPrintsList from "./skeletons/SkeletonPrintsList"
 import { usePrintsSearch } from "#/stores/usePrintsSearch"
-import { useQueryClient, type InfiniteData } from "@tanstack/react-query"
-import { useDiscoveredPrints } from "#/hooks/useDiscoveredPrints"
-import { useNormalPrintIds } from "#/hooks/useNormalPrintIds"
-import { useDebounce } from "#/hooks/useDebounce"
-import type { PrintSummary } from "#/data/prints.server"
+import { mergePrints } from "#/utils/mergePrints"
+import { SmileySadIcon } from "@phosphor-icons/react"
+import { useDebounce } from "#/hooks/prints/search/useDebounce"
+import { useDiscoveredPrints } from "#/hooks/prints/search/useDiscoveredPrints"
+import { useNormalPrints } from "#/hooks/prints/search/useNormalPrints"
+import { useSearchExistingIds } from "#/hooks/prints/search/useSearchExistingIds"
+import { usePrints } from "#/hooks/prints/usePrints"
+import { useDiscoveredPrintsSync } from "#/hooks/prints/search/useDiscoveredPrintsSync"
+import { useEffect } from "react"
 
 export default function PrintsList() {
   const showDelivered = usePrintsStore((state) => state.showDelivered)
   const searchQuery = usePrintsSearch((state) => state.searchQuery)
   const debouncedSearchQuery = useDebounce(searchQuery, 400)
 
-  const queryClient = useQueryClient()
   const { data: discoveredPrints = [] } = useDiscoveredPrints(showDelivered)
-  const { data: normalPrintIds = [] } = useNormalPrintIds(showDelivered)
 
   // If the pagination has reached the prints that's discovered by searched...
   // that print will be removed from discoveredPrints.
   // This is to reduce the size of the request sent by the client.
-  const [searchExistingIds, setSearchExistingIds] = useState<number[]>([])
-  useEffect(() => {
-    if (!debouncedSearchQuery.trim()) {
-      setSearchExistingIds([])
-      return
-    }
 
-    setSearchExistingIds([
-      ...new Set([
-        ...normalPrintIds,
-        ...discoveredPrints.map((print) => print.image.id),
-      ]),
-    ])
-  }, [debouncedSearchQuery, showDelivered])
+  // Normal prints: The prints that are fetched by pagination (normal behavior).
+  const { data: normalPrintData } = useNormalPrints(showDelivered)
+
+  const normalPrints = normalPrintData?.pages.flat() ?? []
+  const normalPrintIds = normalPrints.map((print) => print.image.id)
 
   // If the user has not searched, the fetch just goes normally.
 
@@ -44,6 +36,13 @@ export default function PrintsList() {
   // (the main list that's displayed). And those found prints will be added to discoveredPrints,
   // when the user scrolls down to request more prints or search onces more...
   // the discovered/searched prints will not be sent back again. (Excluded when doing DB query.).
+
+  const searchExistingIds = useSearchExistingIds(
+    debouncedSearchQuery,
+    showDelivered,
+    normalPrintIds,
+    discoveredPrints,
+  )
 
   const {
     data,
@@ -54,62 +53,13 @@ export default function PrintsList() {
     isFetchingNextPage,
   } = usePrints(searchExistingIds, debouncedSearchQuery, showDelivered)
 
-  // Searched prints
-  useEffect(() => {
-    if (!debouncedSearchQuery.trim() || !data) return
-
-    const searchResults = data.pages.flat()
-
-    queryClient.setQueryData<typeof prints>(
-      ["discovered-prints", showDelivered],
-      (old = []) => {
-        const uniquePrints = new Map(
-          [...old, ...searchResults].map((print) => [print.image.id, print]),
-        )
-
-        return [...uniquePrints.values()].sort((a, b) => {
-          const dateA = a.image.datetimeOriginal
-          const dateB = b.image.datetimeOriginal
-
-          if (dateA === null && dateB !== null) return -1
-          if (dateB === null && dateA !== null) return 1
-
-          return (
-            String(dateB).localeCompare(String(dateA)) ||
-            a.image.id - b.image.id
-          )
-        })
-      },
-    )
-  }, [data, debouncedSearchQuery, showDelivered, queryClient])
-
   // All prints
   const prints = data?.pages.flat() ?? []
 
-  // Track normally fetched print IDs
-  useEffect(() => {
-    if (debouncedSearchQuery.trim() || !data) return
-
-    const fetchedIds = data.pages.flat().map((print) => print.image.id)
-
-    queryClient.setQueryData<number[]>(
-      ["normal-print-ids", showDelivered],
-      (old = []) => [...new Set([...old, ...fetchedIds])],
-    )
-  }, [data, debouncedSearchQuery, showDelivered, queryClient])
+  // Searched prints
+  useDiscoveredPrintsSync(prints, debouncedSearchQuery, showDelivered)
 
   const query = debouncedSearchQuery.trim().toLowerCase()
-
-  const normalPrints =
-    queryClient
-      .getQueryData<InfiniteData<PrintSummary[]>>([
-        "prints",
-        [],
-        "",
-        showDelivered,
-      ])
-      ?.pages.flat() ?? []
-
   const matchingDiscoveredPrints = [
     ...discoveredPrints,
     ...normalPrints,
@@ -131,27 +81,12 @@ export default function PrintsList() {
   })
 
   // All prints, with searched items
-  const allPrints = [
-    ...new Map(
-      [...matchingDiscoveredPrints, ...prints].map((print) => [
-        print.image.id,
-        print,
-      ]),
-    ).values(),
-  ]
-
-  const sortedPrints = allPrints.sort((a, b) => {
-    const dateA = a.image.datetimeOriginal
-    const dateB = b.image.datetimeOriginal
-
-    if (dateA === null && dateB !== null) return -1
-    if (dateB === null && dateA !== null) return 1
-
-    return String(dateB).localeCompare(String(dateA)) || a.image.id - b.image.id
-  })
+  const displayedPrints = query
+    ? mergePrints(matchingDiscoveredPrints, prints)
+    : mergePrints(discoveredPrints, normalPrints, prints)
 
   // Load more when user scrolls to the end of the page...
-  // instead of checking the numbers of items in the array.
+  // instead of checking how much prints we have.
   useEffect(() => {
     function handleScroll() {
       const isNearBottom =
@@ -180,10 +115,23 @@ export default function PrintsList() {
     return <p>Something went wrong.</p>
   }
 
+  if (displayedPrints.length == 0) {
+    return (
+      <div className="min-h-64 flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <SmileySadIcon size={80} weight="duotone" />
+          <p className="text-lg text-center font-semibold">
+            No items matched your search
+          </p>
+        </div>
+      </div>
+    )
+  }
+
   return (
     <Masonry
       key={`${showDelivered}-${debouncedSearchQuery}`}
-      items={sortedPrints}
+      items={displayedPrints}
       render={({ data: print }) => <PrintImage print={print} />}
       columnWidth={152}
       columnGutter={8}

@@ -1,6 +1,6 @@
 import PrintInfo from "#/components/routes/print/PrintInfo"
 import SkeletonPrintInfo from "#/components/routes/print/skeletons/SkeletonPrintInfo"
-import { usePrintDetails } from "#/hooks/usePrintDetails"
+import { usePrintDetails } from "#/hooks/print/usePrintDetails"
 import { createFileRoute } from "@tanstack/react-router"
 
 export const Route = createFileRoute("/prints/$id")({

@@ -30,7 +30,7 @@ export default function ImageCard({ image, verticalImage }: Props) {
               className={`w-full h-full object-cover rounded-md bg-foreground/5`}
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-foreground/10 rounded-md shadow-md px-4 aspect-3/2">
+            <div className="w-full h-full flex items-center justify-center bg-foreground/10 rounded-md shadow-md px-4 aspect-2/3">
               <p className="text-xl text-center font-semibold text-foreground opacity-25">
                 No image available
               </p>
