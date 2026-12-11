@@ -2,11 +2,22 @@ import { useInfiniteQuery } from "@tanstack/react-query"
 
 import { getPrintsFn } from "#/data/prints.functions"
 
-export function usePrints(showDelivered: boolean) {
+export function usePrints(
+  existingIds: number[],
+  searchQuery: string,
+  showDelivered: boolean,
+) {
   return useInfiniteQuery({
-    queryKey: ["prints", showDelivered],
+    queryKey: [
+      "prints",
+      searchQuery.trim() ? existingIds : [],
+      searchQuery,
+      showDelivered,
+    ],
     queryFn: ({ pageParam }) =>
-      getPrintsFn({ data: { page: pageParam, showDelivered } }),
+      getPrintsFn({
+        data: { page: pageParam, existingIds, searchQuery, showDelivered },
+      }),
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) => {
       return lastPage.length === 30 ? allPages.length + 1 : undefined

@@ -1,4 +1,15 @@
-import { asc, sql, eq, desc, isNull } from "drizzle-orm"
+import {
+  asc,
+  sql,
+  eq,
+  desc,
+  isNull,
+  and,
+  or,
+  ilike,
+  exists,
+  notInArray,
+} from "drizzle-orm"
 
 import { db } from "#/db"
 import { categories, images, people, printJobs, printLabs } from "#/db/schema"
@@ -12,6 +23,8 @@ export type PrintSummary = {
     width: number | null
     height: number | null
     number: number | null
+    keywords: string[] | null
+    datetimeOriginal: string | null
   }
   category: {
     id: number
@@ -29,24 +42,56 @@ export type PrintSummary = {
   }[]
 }
 
-export async function getPrints(page: number = 1, showDelivered: boolean) {
+export async function getPrints(
+  page: number = 1,
+  existingIds: number[],
+  searchQuery: string = "",
+  showDelivered: boolean,
+) {
   const pageSize = 30
   const offset = (page - 1) * pageSize
+  const query = searchQuery.trim()
+  const pattern = `%${query}%`
 
   const printPeople = sql<PrintSummary["printJobs"]>`
-      json_agg(
-        json_build_object(
-          'printJob', json_build_object(
-            'personId', ${printJobs.personId},
-            'deliveredAt', ${printJobs.deliveredAt}
-          ),
-          'person', json_build_object(
-            'facebook', ${people.facebook},
-            'instagram', ${people.instagram}
-          )
+    json_agg(
+      json_build_object(
+        'printJob', json_build_object(
+          'personId', ${printJobs.personId},
+          'deliveredAt', ${printJobs.deliveredAt}
+        ),
+        'person', json_build_object(
+          'facebook', ${people.facebook},
+          'instagram', ${people.instagram}
         )
       )
-    `
+    )
+  `
+
+  const searchCondition = query
+    ? or(
+        sql`${images.number}::text ILIKE ${pattern}`,
+        ilike(images.filename, pattern),
+        sql`array_to_string(${images.keywords}, ' ') ILIKE ${pattern}`,
+        ilike(categories.name, pattern),
+        exists(
+          db
+            .select({ id: printJobs.id })
+            .from(printJobs)
+            .innerJoin(people, eq(printJobs.personId, people.id))
+            .where(
+              and(
+                eq(printJobs.imageId, images.id),
+                or(
+                  ilike(people.facebook, pattern),
+                  ilike(people.instagram, pattern),
+                ),
+                showDelivered ? undefined : isNull(printJobs.deliveredAt),
+              ),
+            ),
+        ),
+      )
+    : undefined
 
   return db
     .select({
@@ -59,6 +104,7 @@ export async function getPrints(page: number = 1, showDelivered: boolean) {
         height: images.height,
         number: images.number,
         keywords: images.keywords,
+        datetimeOriginal: images.datetimeOriginal,
       },
       category: {
         id: categories.id,
@@ -70,7 +116,13 @@ export async function getPrints(page: number = 1, showDelivered: boolean) {
     .innerJoin(images, eq(printJobs.imageId, images.id))
     .innerJoin(categories, eq(images.categoryId, categories.id))
     .innerJoin(people, eq(printJobs.personId, people.id))
-    .where(showDelivered ? undefined : isNull(printJobs.deliveredAt))
+    .where(
+      and(
+        showDelivered ? undefined : isNull(printJobs.deliveredAt),
+        existingIds.length > 0 ? notInArray(images.id, existingIds) : undefined,
+        searchCondition,
+      ),
+    )
     .groupBy(images.id, categories.id)
     .orderBy(desc(images.datetimeOriginal), asc(images.id))
     .limit(pageSize)
