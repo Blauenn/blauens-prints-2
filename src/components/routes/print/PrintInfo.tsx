@@ -31,39 +31,63 @@ export default function PrintInfo({ image, printJobs }: Props) {
 
   const hasDifferentDetails = hasDifferentPrintDetails(printJobs)
 
+  // Components to be rendered
+  const imageCard = <ImageCard image={image} />
+  const recipients = (
+    <PrintsRecipients
+      printJobs={printJobs}
+      hasDifferentDetails={hasDifferentDetails}
+      dateTimeOriginal={datetimeOriginal}
+    />
+  )
+  const printDetails = (
+    <PrintDetailsIdentical image={image} printJobs={printJobs} />
+  )
+  const imageDetails = <ImageDetails image={image} />
+  const imageKeywords =
+    keywords && keywords.length > 1 ? (
+      <ImageKeywords keywords={keywords} />
+    ) : null
+
   return (
-    <div className="grid sm:flex md:grid md:grid-cols-2  gap-4">
-      {/* Image with category and number */}
-      <div className="basis-3/5 flex flex-col gap-4">
-        <ImageCard image={image} />
+    <>
+      {/* Smallest screen */}
+      <div className="flex flex-col sm:hidden gap-2">
+        {imageCard}
+        {recipients}
+        {printDetails}
+        {imageDetails}
+        {imageKeywords}
+      </div>
 
-        <div className="hidden sm:flex flex-col gap-4">
-          {/* Image technical details */}
-          <ImageDetails image={image} />
+      {/* SM */}
+      <div className="hidden sm:flex lg:hidden gap-3">
+        <div className="basis-5/12 flex flex-col gap-3">
+          {imageCard}
+          {imageKeywords}
+        </div>
+
+        <div className="basis-7/12 flex flex-col gap-3">
+          {recipients}
+          {printDetails}
+          {imageDetails}
         </div>
       </div>
 
-      <div className="basis-2/5 flex flex-col gap-4">
-        {/* Print recipients */}
-        <PrintsRecipients
-          printJobs={printJobs}
-          hasDifferentDetails={hasDifferentDetails}
-          dateTimeOriginal={datetimeOriginal}
-        />
+      {/* LG */}
+      <div className="hidden lg:flex gap-4">
+        <div className="basis-1/3 flex flex-col gap-4">{imageCard}</div>
 
-        {/* Print details (All identical) */}
-        <PrintDetailsIdentical image={image} printJobs={printJobs} />
-
-        <div className="sm:hidden flex flex-col gap-4">
-          {/* Image technical details */}
-          <ImageDetails image={image} />
+        <div className="basis-1/3 flex flex-col gap-4">
+          {recipients}
+          {printDetails}
         </div>
 
-        {/* Keywords */}
-        {keywords && keywords.length > 1 && (
-          <ImageKeywords keywords={keywords} />
-        )}
+        <div className="basis-1/3 flex flex-col gap-4">
+          {imageDetails}
+          {imageKeywords}
+        </div>
       </div>
-    </div>
+    </>
   )
 }

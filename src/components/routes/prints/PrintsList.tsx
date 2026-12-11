@@ -1,6 +1,6 @@
 import { usePrints } from "#/hooks/usePrints"
-import { Masonry, useInfiniteLoader } from "masonic"
-import { useCallback, useEffect } from "react"
+import { Masonry } from "masonic"
+import { useEffect } from "react"
 import PrintImage from "./PrintImage"
 import { usePrintsStore } from "#/stores/usePrintsStore"
 import SkeletonPrintsList from "./skeletons/SkeletonPrintsList"
@@ -32,7 +32,7 @@ export default function PrintsList() {
     }
 
     return (
-      print.image.number.toString().includes(query) ||
+      print.image.number?.toString().includes(query) ||
       print.image.filename.toLowerCase().includes(query) ||
       print.image.keywords?.some((keyword) =>
         keyword.toLowerCase().includes(query),
