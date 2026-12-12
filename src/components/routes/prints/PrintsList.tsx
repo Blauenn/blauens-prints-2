@@ -77,9 +77,9 @@ export default function PrintsList() {
   const prints = data?.pages.flat() ?? []
 
   // Searched prints
-  useDiscoveredPrintsSync(prints, debouncedSearchQuery, showDelivered)
+  useDiscoveredPrintsSync(prints, activeSearchQuery, showDelivered)
 
-  const query = debouncedSearchQuery.trim().toLowerCase()
+  const query = activeSearchQuery.trim().toLowerCase()
   const matchingDiscoveredPrints = [
     ...discoveredPrints,
     ...normalPrints,
@@ -137,7 +137,7 @@ export default function PrintsList() {
 
   if (displayedPrints.length == 0) {
     return (
-      <div className="min-h-64 flex items-center justify-center">
+      <div className="min-h-64 flex items-center justify-center opacity-80">
         <div className="flex flex-col items-center gap-4">
           <SmileySadIcon size={80} weight="duotone" />
           <p className="text-lg text-center font-semibold">
@@ -150,8 +150,22 @@ export default function PrintsList() {
 
   return (
     <>
+      {activeSearchQuery && (
+        <div className="text-sm flex items-center gap-0.5 mb-6">
+          <p className="font-semibold opacity-50">Searching for</p>
+          <span className="bg-primary/50 font-semibold rounded-md shadow-md px-3 py-2 mx-2">
+            {activeSearchQuery}
+          </span>
+          <p className="font-semibold opacity-50">and found</p>
+          <span className="bg-primary/50 font-semibold rounded-md shadow-md px-3 py-2 mx-2">
+            {displayedPrints.length}
+          </span>
+          <p className="font-semibold opacity-50">items.</p>
+        </div>
+      )}
+
       <Masonry
-        key={`${showDelivered}-${debouncedSearchQuery}`}
+        key={`${showDelivered}-${activeSearchQuery}`}
         items={displayedPrints}
         render={({ data: print }) => <PrintImage print={print} />}
         columnWidth={152}
@@ -161,7 +175,7 @@ export default function PrintsList() {
       />
 
       {isFetchingNextPage && (
-        <div className="flex items-center justify-center mt-12">
+        <div className="flex items-center justify-center mt-12 opacity-80">
           <div className="flex flex-col gap-4 items-center">
             <SpinnerIcon size={32} weight="bold" className="animate-spin" />
             <p className="font-semibold">Loading more prints...</p>

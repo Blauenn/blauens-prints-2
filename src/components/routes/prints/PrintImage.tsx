@@ -55,7 +55,7 @@ export default function PrintImage({ print }: Props) {
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-foreground/5 rounded-md">
-              <div className="flex flex-col items-center justify-center gap-3 opacity-25 px-4">
+              <div className="flex flex-col items-center justify-center gap-2 opacity-25 px-4">
                 <ImageBrokenIcon size={32} weight="duotone" />
                 <p className="text-sm text-center font-semibold text-foreground">
                   No image available
