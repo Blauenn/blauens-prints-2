@@ -153,7 +153,9 @@ export default function PrintsList() {
       <Masonry
         key={`${showDelivered}-${activeSearchQuery}`}
         items={displayedPrints}
-        render={({ data: print }) => <PrintImage print={print} />}
+        render={({ data: print }) => (
+          <PrintImage print={print} searchQuery={activeSearchQuery} />
+        )}
         columnWidth={152}
         columnGutter={8}
         rowGutter={8}

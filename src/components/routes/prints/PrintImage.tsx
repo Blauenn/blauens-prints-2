@@ -1,16 +1,55 @@
 import { Categories } from "#/constants/categories"
 import type { getPrints } from "#/data/prints.server"
 import { usePrintsStore } from "#/stores/usePrintsStore"
-import { CheckCircleIcon, ImageBrokenIcon } from "@phosphor-icons/react"
+import {
+  BookBookmarkIcon,
+  CheckCircleIcon,
+  FacebookLogoIcon,
+  FileTextIcon,
+  HashIcon,
+  ImageBrokenIcon,
+  InstagramLogoIcon,
+  TagIcon,
+} from "@phosphor-icons/react"
 import { Link } from "@tanstack/react-router"
 
 type Props = {
   print: Awaited<ReturnType<typeof getPrints>>[number]
+  searchQuery: string
 }
 
-export default function PrintImage({ print }: Props) {
+export default function PrintImage({ print, searchQuery }: Props) {
   const dimDelivered = usePrintsStore((state) => state.dimDelivered)
   const imageOnly = usePrintsStore((state) => state.imageOnly)
+
+  const query = searchQuery.trim().toLowerCase()
+
+  const matchIcons = {
+    "Image number": HashIcon,
+    Filename: FileTextIcon,
+    Category: TagIcon,
+    Keyword: BookBookmarkIcon,
+    Facebook: FacebookLogoIcon,
+    Instagram: InstagramLogoIcon,
+  }
+  const matchedValues = [
+    { label: "Image number", value: print.image.number?.toString() },
+    { label: "Filename", value: print.image.filename },
+    { label: "Category", value: print.category.name },
+    ...(print.image.keywords ?? []).map((keyword) => ({
+      label: "Keyword",
+      value: keyword,
+    })),
+    ...print.printJobs.flatMap(({ person }) => [
+      { label: "Facebook", value: person.facebook },
+      { label: "Instagram", value: person.instagram },
+    ]),
+  ].filter((item) => item.value?.toLowerCase().includes(query))
+
+  const firstMatch = matchedValues[0]
+  const FirstMatchIcon = firstMatch
+    ? matchIcons[firstMatch.label as keyof typeof matchIcons]
+    : null
 
   const allDelivered = print.printJobs.every(
     (job) => job.printJob.deliveredAt !== null,
@@ -89,6 +128,19 @@ export default function PrintImage({ print }: Props) {
                 </p>
               </div>
             ))}
+
+            {/* Matched search item*/}
+            {query && firstMatch && FirstMatchIcon && (
+              <div className="flex items-center gap-1 text-highlight mt-1 opacity-80">
+                <FirstMatchIcon
+                  weight="bold"
+                  className="basis-[10%] text-[14px] mb-px"
+                />
+                <p className="basis-[90%] text-[11px] font-semibold">
+                  {firstMatch.value}
+                </p>
+              </div>
+            )}
           </div>
         )}
       </div>
