@@ -26,7 +26,7 @@ export default function CheckboxField({
         role="checkbox"
         onClick={() => onChange(!checked)}
         className={`size-5 flex items-center justify-center rounded-md
-    transition-all duration-200
+    transition-all duration-200 cursor-pointer
     ${checked ? "bg-primary text-foreground" : "bg-foreground/25 text-transparent"}
   `}
       >

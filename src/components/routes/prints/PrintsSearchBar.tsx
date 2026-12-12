@@ -1,7 +1,8 @@
-import { SortAscendingIcon, XCircleIcon } from "@phosphor-icons/react"
+import { XCircleIcon } from "@phosphor-icons/react"
 import PrintsViewSettings from "./PrintsMenu/PrintsViewSettings"
 import InputField from "#/components/ui/field/InputField"
 import { usePrintsSearch } from "#/stores/usePrintsSearch"
+import PrintSortSettings from "./PrintsMenu/PrintSortSettings"
 
 type Props = {
   initialValue: string
@@ -21,16 +22,7 @@ export default function PrintsSearchBar({ initialValue }: Props) {
         <PrintsViewSettings className={buttonStyles} />
 
         {/* Sort button */}
-        <div className="opacity-50">
-          <button
-            type="button"
-            onClick={() => console.log("Sort")}
-            className={buttonStyles}
-          >
-            <SortAscendingIcon weight="bold" className="text-xl" />
-            <p className="hidden md:block">Sort</p>
-          </button>
-        </div>
+        <PrintSortSettings className={buttonStyles} />
       </div>
 
       {/* Search field */}

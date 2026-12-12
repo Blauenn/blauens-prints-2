@@ -6,6 +6,7 @@ export function usePrints(
   existingIds: number[],
   searchQuery: string,
   showDelivered: boolean,
+  oldestFirst: boolean = false,
 ) {
   return useInfiniteQuery({
     queryKey: [
@@ -13,10 +14,17 @@ export function usePrints(
       searchQuery.trim() ? existingIds : [],
       searchQuery,
       showDelivered,
+      oldestFirst,
     ],
     queryFn: ({ pageParam }) =>
       getPrintsFn({
-        data: { page: pageParam, existingIds, searchQuery, showDelivered },
+        data: {
+          page: pageParam,
+          existingIds,
+          searchQuery,
+          showDelivered,
+          oldestFirst,
+        },
       }),
     initialPageParam: 1,
     getNextPageParam: (lastPage, allPages) => {

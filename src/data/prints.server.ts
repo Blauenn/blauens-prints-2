@@ -50,6 +50,7 @@ export async function getPrints(
   existingIds: number[],
   searchQuery: string = "",
   showDelivered: boolean,
+  oldestFirst: boolean = false,
 ) {
   const pageSize = 30
   const offset = (page - 1) * pageSize
@@ -127,7 +128,13 @@ export async function getPrints(
       ),
     )
     .groupBy(images.id, categories.id)
-    .orderBy(desc(images.datetimeOriginal), asc(images.id))
+    .orderBy(
+      // Oldest and newest sorting use a different cache.
+      // I want the cache to be shared. So this has to be looked into.
+      oldestFirst
+        ? asc(images.datetimeOriginal)
+        : desc(images.datetimeOriginal),
+    )
     .limit(pageSize)
     .offset(offset)
 }

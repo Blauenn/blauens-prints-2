@@ -12,6 +12,7 @@ export const getPrintsFn = createServerFn({
       existingIds: z.array(z.number().int()).default([]),
       searchQuery: z.string().default(""),
       showDelivered: z.boolean().default(false),
+      oldestFirst: z.boolean().default(false),
     }),
   )
   .handler(({ data }) =>
@@ -20,6 +21,7 @@ export const getPrintsFn = createServerFn({
       data.existingIds,
       data.searchQuery,
       data.showDelivered,
+      data.oldestFirst,
     ),
   )
 

@@ -18,6 +18,8 @@ export default function PrintsList() {
   const searchQuery = usePrintsSearch((state) => state.searchQuery)
   const isInitialized = usePrintsSearch((state) => state.isInitialized)
 
+  const oldestFirst = usePrintsStore((state) => state.sortOldestFirst)
+
   const showDelivered = usePrintsStore((state) => state.showDelivered)
   const debouncedSearchQuery = useDebounce(searchQuery, 400)
 
@@ -71,7 +73,12 @@ export default function PrintsList() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = usePrints(searchExistingIds, activeSearchQuery, showDelivered)
+  } = usePrints(
+    searchExistingIds,
+    activeSearchQuery,
+    showDelivered,
+    oldestFirst,
+  )
 
   // All prints
   const prints = data?.pages.flat() ?? []
@@ -101,9 +108,26 @@ export default function PrintsList() {
   })
 
   // All prints, with searched items
-  const displayedPrints = query
+  const mergedPrints = query
     ? mergePrints(matchingDiscoveredPrints, prints)
     : mergePrints(discoveredPrints, normalPrints, prints)
+
+  const sortedPrints = [...mergedPrints].sort((a, b) => {
+    const dateA = a.image.datetimeOriginal
+    const dateB = b.image.datetimeOriginal
+
+    if (dateA === null && dateB !== null) return -1
+    if (dateB === null && dateA !== null) return 1
+
+    const dateComparison = String(dateA).localeCompare(String(dateB))
+
+    return oldestFirst
+      ? dateComparison || b.image.id - a.image.id
+      : -dateComparison || a.image.id - b.image.id
+  })
+
+  // The final prints to be displayed
+  const displayedPrints = sortedPrints
 
   // Load more when user scrolls to the end of the page...
   // instead of checking how much prints we have.
