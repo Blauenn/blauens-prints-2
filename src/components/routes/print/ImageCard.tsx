@@ -1,5 +1,6 @@
 import { Categories } from "#/constants/categories"
 import type { getPrintDetails } from "#/data/prints.server"
+import { ImageBrokenIcon } from "@phosphor-icons/react"
 
 type Props = {
   image: NonNullable<Awaited<ReturnType<typeof getPrintDetails>>>["image"]
@@ -30,10 +31,13 @@ export default function ImageCard({ image, verticalImage }: Props) {
               className={`w-full h-full object-cover rounded-md bg-foreground/5`}
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-foreground/10 rounded-md shadow-md px-4 aspect-2/3">
-              <p className="text-xl text-center font-semibold text-foreground opacity-25">
-                No image available
-              </p>
+            <div className="w-full h-full flex items-center justify-center bg-foreground/10 rounded-md shadow-md px-4 aspect-3/2 md:aspect-2/3">
+              <div className="flex flex-col items-center justify-center gap-3 opacity-25">
+                <ImageBrokenIcon size={42} weight="duotone" />
+                <p className="text-xl text-center font-semibold text-foreground">
+                  No image available
+                </p>
+              </div>
             </div>
           )}
         </div>

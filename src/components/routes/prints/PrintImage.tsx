@@ -1,7 +1,7 @@
 import { Categories } from "#/constants/categories"
 import type { getPrints } from "#/data/prints.server"
 import { usePrintsStore } from "#/stores/usePrintsStore"
-import { CheckCircleIcon } from "@phosphor-icons/react"
+import { CheckCircleIcon, ImageBrokenIcon } from "@phosphor-icons/react"
 import { Link } from "@tanstack/react-router"
 
 type Props = {
@@ -54,10 +54,13 @@ export default function PrintImage({ print }: Props) {
               className="w-full h-full object-cover rounded-md bg-foreground/5"
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-foreground/5 rounded-md px-4">
-              <p className="text-center font-semibold text-foreground opacity-25">
-                No image available
-              </p>
+            <div className="w-full h-full flex items-center justify-center bg-foreground/5 rounded-md">
+              <div className="flex flex-col items-center justify-center gap-3 opacity-25 px-4">
+                <ImageBrokenIcon size={32} weight="duotone" />
+                <p className="text-sm text-center font-semibold text-foreground">
+                  No image available
+                </p>
+              </div>
             </div>
           )}
         </div>
