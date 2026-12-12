@@ -26,13 +26,14 @@ export default function PrintImage({ print, searchQuery }: Props) {
   const query = searchQuery.trim().toLowerCase()
 
   const matchIcons = {
-    "Image number": HashIcon,
-    Filename: FileTextIcon,
-    Category: TagIcon,
-    Keyword: BookBookmarkIcon,
-    Facebook: FacebookLogoIcon,
-    Instagram: InstagramLogoIcon,
-  }
+    "Image number": { icon: HashIcon, weight: "bold" },
+    Filename: { icon: FileTextIcon, weight: "bold" },
+    Category: { icon: TagIcon, weight: "bold" },
+    Keyword: { icon: BookBookmarkIcon, weight: "bold" },
+    Facebook: { icon: FacebookLogoIcon, weight: "fill" },
+    Instagram: { icon: InstagramLogoIcon, weight: "fill" },
+  } as const
+
   const matchedValues = [
     { label: "Image number", value: print.image.number?.toString() },
     { label: "Filename", value: print.image.filename },
@@ -48,7 +49,7 @@ export default function PrintImage({ print, searchQuery }: Props) {
   ].filter((item) => item.value?.toLowerCase().includes(query))
 
   const firstMatch = matchedValues[0]
-  const FirstMatchIcon = firstMatch
+  const matchIcon = firstMatch
     ? matchIcons[firstMatch.label as keyof typeof matchIcons]
     : null
 
@@ -131,15 +132,15 @@ export default function PrintImage({ print, searchQuery }: Props) {
             ))}
 
             {/* Matched search item*/}
-            {query && firstMatch && FirstMatchIcon && (
+            {query && firstMatch && matchIcon && (
               <>
                 {print.printJobs.length > 1 && (
                   <HorizontalLine className="mt-1.5" />
                 )}
 
                 <div className="flex items-center gap-1 text-highlight mt-1.5 opacity-80">
-                  <FirstMatchIcon
-                    weight="bold"
+                  <matchIcon.icon
+                    weight={matchIcon.weight}
                     className="basis-[10%] text-[14px] mb-px"
                   />
                   <p className="basis-[90%] text-[11px] font-semibold">
