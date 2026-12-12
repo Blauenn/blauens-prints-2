@@ -21,20 +21,22 @@ export default function PrintsList() {
   const showDelivered = usePrintsStore((state) => state.showDelivered)
   const debouncedSearchQuery = useDebounce(searchQuery, 400)
 
+  const activeSearchQuery = searchQuery === "" ? "" : debouncedSearchQuery
+
   const navigate = useNavigate({ from: "/prints" })
 
   // Update search values from URL params.
   useEffect(() => {
-    if (!isInitialized || debouncedSearchQuery !== searchQuery) return
+    if (!isInitialized || activeSearchQuery !== searchQuery) return
 
     navigate({
       search: (prev) => ({
         ...prev,
-        search: debouncedSearchQuery || undefined,
+        search: activeSearchQuery || undefined,
       }),
       replace: true,
     })
-  }, [debouncedSearchQuery, navigate, isInitialized])
+  }, [activeSearchQuery, searchQuery, navigate, isInitialized])
 
   const { data: discoveredPrints = [] } = useDiscoveredPrints(showDelivered)
 
@@ -56,7 +58,7 @@ export default function PrintsList() {
   // the discovered/searched prints will not be sent back again. (Excluded when doing DB query.).
 
   const searchExistingIds = useSearchExistingIds(
-    debouncedSearchQuery,
+    activeSearchQuery,
     showDelivered,
     normalPrintIds,
     discoveredPrints,
@@ -69,7 +71,7 @@ export default function PrintsList() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = usePrints(searchExistingIds, debouncedSearchQuery, showDelivered)
+  } = usePrints(searchExistingIds, activeSearchQuery, showDelivered)
 
   // All prints
   const prints = data?.pages.flat() ?? []
