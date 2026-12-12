@@ -1,3 +1,4 @@
+import HorizontalLine from "#/components/ui/HorizontalLine"
 import { Categories } from "#/constants/categories"
 import type { getPrints } from "#/data/prints.server"
 import { usePrintsStore } from "#/stores/usePrintsStore"
@@ -131,15 +132,21 @@ export default function PrintImage({ print, searchQuery }: Props) {
 
             {/* Matched search item*/}
             {query && firstMatch && FirstMatchIcon && (
-              <div className="flex items-center gap-1 text-highlight mt-1 opacity-80">
-                <FirstMatchIcon
-                  weight="bold"
-                  className="basis-[10%] text-[14px] mb-px"
-                />
-                <p className="basis-[90%] text-[11px] font-semibold">
-                  {firstMatch.value}
-                </p>
-              </div>
+              <>
+                {print.printJobs.length > 1 && (
+                  <HorizontalLine className="mt-1.5" />
+                )}
+
+                <div className="flex items-center gap-1 text-highlight mt-1.5 opacity-80">
+                  <FirstMatchIcon
+                    weight="bold"
+                    className="basis-[10%] text-[14px] mb-px"
+                  />
+                  <p className="basis-[90%] text-[11px] font-semibold">
+                    {firstMatch.value}
+                  </p>
+                </div>
+              </>
             )}
           </div>
         )}
