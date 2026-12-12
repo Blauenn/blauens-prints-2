@@ -3,6 +3,7 @@ import {
   ApertureIcon,
   CameraIcon,
   ClockIcon,
+  CopyrightIcon,
   FileTextIcon,
   FrameCornersIcon,
   LightbulbIcon,
@@ -10,6 +11,7 @@ import {
   LightningSlashIcon,
   MountainsIcon,
   TimerIcon,
+  UserCircleIcon,
 } from "@phosphor-icons/react"
 import DetailLine from "./DetailLine"
 import { shutterSpeed } from "#/utils/image"
@@ -38,6 +40,9 @@ export default function ImageDetails({ image }: Props) {
     datetimeOriginal,
   } = image
 
+  const photographer: string = "Nawee Wiwi"
+  const copyright: string = "naweewiwi.02"
+
   const capturedDate = datetimeOriginal
     ? new Date(datetimeOriginal).toLocaleString("en-GB", {
         day: "2-digit",
@@ -54,8 +59,8 @@ export default function ImageDetails({ image }: Props) {
 
   return (
     <div className="flex flex-col gap-2 bg-surface text-foreground rounded-md shadow-md p-5">
-      {/* Camera */}
-      <div>
+      <div className="flex flex-col gap-6">
+        {/* Camera */}
         <DetailLineStacked
           icon={<CameraIcon weight="duotone" className="text-xl" />}
           label="Camera + lens"
@@ -134,11 +139,28 @@ export default function ImageDetails({ image }: Props) {
 
       <HorizontalLine className="my-2" />
 
-      {/* Captured date*/}
+      {/* Photographer */}
+      <DetailLine
+        icon={<UserCircleIcon weight="duotone" className={`${iconSize}`} />}
+        label="Photographed by"
+        value={photographer}
+      />
+
+      {/* Copyright */}
+      {photographer != copyright && (
+        <DetailLine
+          icon={<CopyrightIcon weight="duotone" className={`${iconSize}`} />}
+          label="Copyright"
+          value={copyright}
+        />
+      )}
+
+      {/* Captured date */}
       <DetailLine
         icon={<ClockIcon weight="duotone" className={`${iconSize}`} />}
         label="Captured date"
         value={`${capturedDate}`}
+        className="mt-2"
       />
     </div>
   )

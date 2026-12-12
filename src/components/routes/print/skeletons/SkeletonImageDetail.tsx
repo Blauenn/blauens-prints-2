@@ -45,8 +45,14 @@ export default function SkeletonImageDetails() {
 
       <HorizontalLine className="my-2" />
 
-      {/* Captured date */}
+      {/* Photograpger */}
       <SkeletonDetailLine />
+
+      {/* Copyright */}
+      <SkeletonDetailLine />
+
+      {/* Captured date */}
+      <SkeletonDetailLine className="mt-2" />
     </div>
   )
 }
