@@ -14,6 +14,9 @@ import {
 import { db } from "#/db"
 import { categories, images, people, printJobs, printLabs } from "#/db/schema"
 
+// TODO: Normarlize keywords after fetching.
+// changing &amp; to a normal &
+
 export type PrintSummary = {
   image: {
     id: number
