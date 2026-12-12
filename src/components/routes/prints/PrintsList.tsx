@@ -150,19 +150,29 @@ export default function PrintsList() {
 
   return (
     <>
-      {activeSearchQuery && (
-        <div className="text-sm flex items-center gap-0.5 mb-6">
-          <p className="font-semibold opacity-50">Searching for</p>
-          <span className="bg-primary/50 font-semibold rounded-md shadow-md px-3 py-2 mx-2">
-            {activeSearchQuery}
-          </span>
-          <p className="font-semibold opacity-50">and found</p>
-          <span className="bg-primary/50 font-semibold rounded-md shadow-md px-3 py-2 mx-2">
-            {displayedPrints.length}
-          </span>
-          <p className="font-semibold opacity-50">items.</p>
-        </div>
-      )}
+      <div className="flex items-center gap-0.5 text-md font-semibold mb-6">
+        {!activeSearchQuery ? (
+          <>
+            <p>Displaying</p>
+            <span className="bg-primary/80 text-foreground rounded-md shadow-md px-2 py-1.5 mx-2">
+              {displayedPrints.length}
+            </span>
+            <p>items.</p>
+          </>
+        ) : (
+          <>
+            <p className="opacity-50">Searching for</p>
+            <span className="bg-primary/80 text-foreground rounded-md shadow-md px-3 py-1.5 mx-2">
+              {activeSearchQuery}
+            </span>
+            <p className="opacity-50">and found</p>
+            <span className="bg-primary/80 text-foreground rounded-md shadow-md px-2 py-1.5 mx-2">
+              {displayedPrints.length}
+            </span>
+            <p className="opacity-50">items.</p>
+          </>
+        )}
+      </div>
 
       <Masonry
         key={`${showDelivered}-${activeSearchQuery}`}

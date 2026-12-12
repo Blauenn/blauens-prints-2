@@ -1,4 +1,4 @@
-import { MagnifyingGlassIcon, SortAscendingIcon } from "@phosphor-icons/react"
+import { SortAscendingIcon, XCircleIcon } from "@phosphor-icons/react"
 import PrintsViewSettings from "./PrintsMenu/PrintsViewSettings"
 import InputField from "#/components/ui/field/InputField"
 import { usePrintsSearch } from "#/stores/usePrintsSearch"
@@ -15,7 +15,7 @@ export default function PrintsSearchBar({ initialValue }: Props) {
     "h-full self-stretch bg-surface hover:bg-surface/75 text-foreground rounded-md flex items-center justify-center gap-4 px-4 py-2 transition-all duration-200 cursor-pointer"
 
   return (
-    <div className="w-full flex items-stretch gap-2">
+    <div className="w-full flex items-stretch gap-8">
       <div className="flex items-stretch gap-2">
         {/* View settings button */}
         <PrintsViewSettings className={buttonStyles} />
@@ -38,19 +38,14 @@ export default function PrintsSearchBar({ initialValue }: Props) {
         value={searchQuery || initialValue}
         setValue={setSearchQuery}
         placeholder="Search for prints..."
-        name="prints-search"
-        className="mr-2"
-      />
-
-      {/* Search button */}
-      <button
-        type="button"
-        onClick={() => console.log("Searching for:", searchQuery)}
-        className={buttonStyles}
       >
-        <MagnifyingGlassIcon weight="bold" className="text-xl" />
-        <p className="hidden md:block">Search</p>
-      </button>
+        <button onClick={() => setSearchQuery("")}>
+          <XCircleIcon
+            weight="fill"
+            className="text-xl text-surface/50 hover:text-red-400 transition-all duration-200 cursor-pointer"
+          />
+        </button>
+      </InputField>
     </div>
   )
 }
