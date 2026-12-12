@@ -1,8 +1,9 @@
 import PrintsList from "#/components/routes/prints/PrintsList"
 import PrintsSearchBar from "#/components/routes/prints/PrintsSearchBar"
+import ScrollToTopButton from "#/components/ui/ScrollToTopButton"
 import { usePrintsSearch } from "#/stores/usePrintsSearch"
 import { createFileRoute } from "@tanstack/react-router"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 
 export const Route = createFileRoute("/prints/")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -22,8 +23,22 @@ function RouteComponent() {
     setIsInitialized(true)
   }, [search, setSearchQuery, setIsInitialized])
 
+  const [showScrollToTop, setShowScrollToTop] = useState(false)
+
+  useEffect(() => {
+    function handleScroll() {
+      setShowScrollToTop(window.scrollY > 300)
+    }
+
+    window.addEventListener("scroll", handleScroll, { passive: true })
+
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+    }
+  }, [])
+
   return (
-    <>
+    <div className="relative">
       {/* Search bar */}
       <div className="mb-8">
         <PrintsSearchBar initialValue={search ?? ""} />
@@ -31,6 +46,13 @@ function RouteComponent() {
 
       {/* Prints */}
       <PrintsList />
-    </>
+
+      {/* Scroll to top button */}
+      {showScrollToTop && (
+        <div className="fixed bottom-6 right-6">
+          <ScrollToTopButton />
+        </div>
+      )}
+    </div>
   )
 }

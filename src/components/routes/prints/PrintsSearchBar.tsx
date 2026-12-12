@@ -15,7 +15,7 @@ export default function PrintsSearchBar({ initialValue }: Props) {
     "h-full self-stretch bg-surface hover:bg-surface/75 text-foreground rounded-md flex items-center justify-center gap-4 px-4 py-2 transition-all duration-200 cursor-pointer"
 
   return (
-    <div className="w-full flex items-stretch gap-8">
+    <div className="w-full flex items-stretch gap-4 md:gap-8">
       <div className="flex items-stretch gap-2">
         {/* View settings button */}
         <PrintsViewSettings className={buttonStyles} />
@@ -42,7 +42,7 @@ export default function PrintsSearchBar({ initialValue }: Props) {
         <button onClick={() => setSearchQuery("")}>
           <XCircleIcon
             weight="fill"
-            className="text-xl text-surface/50 hover:text-red-400 transition-all duration-200 cursor-pointer"
+            className="text-xl text-surface/80 hover:opacity-80 transition-all duration-200 cursor-pointer"
           />
         </button>
       </InputField>
