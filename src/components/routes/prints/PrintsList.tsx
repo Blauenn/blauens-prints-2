@@ -162,41 +162,43 @@ export default function PrintsList() {
 
       <div className="mt-12">
         {/* Loading indicator */}
-        {isFetchingNextPage && (
+        {isFetchingNextPage ? (
           <div className="flex items-center justify-center mt-12 opacity-80">
             <div className="flex flex-col gap-4 items-center">
               <SpinnerIcon size={32} weight="bold" className="animate-spin" />
               <p className="font-semibold">Loading more prints...</p>
             </div>
           </div>
+        ) : (
+          <>
+            {/* Items count */}
+            <div className="flex items-center justify-center gap-0.5 text-md font-semibold mb-6">
+              {!activeSearchQuery ? (
+                <>
+                  <p>Displaying</p>
+                  <span className="bg-primary/80 text-foreground rounded-md shadow-md px-2 py-1.5 mx-2">
+                    {displayedPrints.length}
+                  </span>
+                  <p>items.</p>
+                </>
+              ) : (
+                !hasNextPage && (
+                  <>
+                    <p className="opacity-50">Searching for</p>
+                    <span className="bg-primary/80 text-foreground rounded-md shadow-md px-3 py-1.5 mx-2">
+                      {activeSearchQuery}
+                    </span>
+                    <p className="opacity-50">and found</p>
+                    <span className="bg-primary/80 text-foreground rounded-md shadow-md px-2 py-1.5 mx-2">
+                      {displayedPrints.length}
+                    </span>
+                    <p className="opacity-50">items.</p>
+                  </>
+                )
+              )}
+            </div>
+          </>
         )}
-
-        {/* Items count */}
-        <div className="flex items-center justify-center gap-0.5 text-md font-semibold mb-6">
-          {!activeSearchQuery ? (
-            <>
-              <p>Displaying</p>
-              <span className="bg-primary/80 text-foreground rounded-md shadow-md px-2 py-1.5 mx-2">
-                {displayedPrints.length}
-              </span>
-              <p>items.</p>
-            </>
-          ) : (
-            !hasNextPage && (
-              <>
-                <p className="opacity-50">Searching for</p>
-                <span className="bg-primary/80 text-foreground rounded-md shadow-md px-3 py-1.5 mx-2">
-                  {activeSearchQuery}
-                </span>
-                <p className="opacity-50">and found</p>
-                <span className="bg-primary/80 text-foreground rounded-md shadow-md px-2 py-1.5 mx-2">
-                  {displayedPrints.length}
-                </span>
-                <p className="opacity-50">items.</p>
-              </>
-            )
-          )}
-        </div>
       </div>
     </>
   )
