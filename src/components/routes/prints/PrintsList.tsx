@@ -13,12 +13,17 @@ import { usePrints } from "#/hooks/prints/usePrints"
 import { useDiscoveredPrintsSync } from "#/hooks/prints/search/useDiscoveredPrintsSync"
 import { useEffect } from "react"
 import { useNavigate } from "@tanstack/react-router"
+import { usePrintsSort } from "#/stores/usePrintsSort"
 
 export default function PrintsList() {
+  // Search stores
   const searchQuery = usePrintsSearch((state) => state.searchQuery)
   const isInitialized = usePrintsSearch((state) => state.isInitialized)
 
-  const oldestFirst = usePrintsStore((state) => state.sortOldestFirst)
+  // Sort stores
+  const descending = usePrintsSort((state) => state.descending)
+
+  const dateTaken = usePrintsSort((state) => state.dateTaken)
 
   const showDelivered = usePrintsStore((state) => state.showDelivered)
   const debouncedSearchQuery = useDebounce(searchQuery, 400)
@@ -66,6 +71,8 @@ export default function PrintsList() {
     discoveredPrints,
   )
 
+  const sortBy = dateTaken ? ["dateTaken"] : []
+
   const {
     data,
     isPending,
@@ -77,7 +84,8 @@ export default function PrintsList() {
     searchExistingIds,
     activeSearchQuery,
     showDelivered,
-    oldestFirst,
+    sortBy,
+    descending,
   )
 
   // All prints
@@ -121,9 +129,9 @@ export default function PrintsList() {
 
     const dateComparison = String(dateA).localeCompare(String(dateB))
 
-    return oldestFirst
-      ? dateComparison || b.image.id - a.image.id
-      : -dateComparison || a.image.id - b.image.id
+    return descending
+      ? -dateComparison || a.image.id - b.image.id
+      : dateComparison || b.image.id - a.image.id
   })
 
   // The final prints to be displayed
@@ -189,7 +197,7 @@ export default function PrintsList() {
       <div className="mt-12">
         {/* Loading indicator */}
         {isFetchingNextPage ? (
-          <div className="flex items-center justify-center mt-12 opacity-80">
+          <div className="flex items-center justify-center mt-12 opacity-50">
             <div className="flex flex-col gap-4 items-center">
               <SpinnerIcon size={32} weight="bold" className="animate-spin" />
               <p className="font-semibold">Loading more prints...</p>
