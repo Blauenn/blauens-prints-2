@@ -16,7 +16,6 @@ import { usePrintsSort } from "#/stores/usePrintsSort"
 import { usePrintsView } from "#/stores/usePrintsView"
 import { searchPrints } from "#/utils/prints/searchPrints"
 import { getLowestHandle } from "#/utils/prints/sortPrints"
-import { isNearBottom } from "#/utils/page"
 
 export default function PrintsList() {
   // Search stores
@@ -139,6 +138,10 @@ export default function PrintsList() {
   // instead of checking how much prints we have.
   useEffect(() => {
     function handleScroll() {
+      const isNearBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 200
+
       if (isNearBottom && hasNextPage && !isFetchingNextPage) {
         fetchNextPage()
       }
@@ -151,7 +154,7 @@ export default function PrintsList() {
     }
   }, [hasNextPage, isFetchingNextPage, fetchNextPage])
 
-  // HTML - Page rendering
+  // HTML
 
   if (isPending) {
     return <SkeletonPrintsList />
