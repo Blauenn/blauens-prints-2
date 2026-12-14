@@ -10,12 +10,14 @@ type Props = {
   printJobs: PrintDetails["printJobs"]
   hasDifferentDetails: boolean
   dateTimeOriginal: string | null
+  isWiwiPrints?: boolean
 }
 
 export default function PrintsRecipients({
   printJobs,
   hasDifferentDetails,
   dateTimeOriginal,
+  isWiwiPrints = false,
 }: Props) {
   const sortedPrintJobs = printJobs.toSorted(
     (a, b) =>
@@ -28,7 +30,7 @@ export default function PrintsRecipients({
 
   return (
     <div
-      className={`bg-surface rounded-md shadow-md px-4 ${printJobs.length > 1 ? "pt-6 pb-2" : "py-6"}`}
+      className={`w-full bg-surface rounded-md shadow-md px-4 ${printJobs.length > 1 ? "pt-6 pb-2" : "py-6"}`}
     >
       <div className="ml-1 text-foreground mb-4">
         <DetailLineStacked
@@ -47,6 +49,7 @@ export default function PrintsRecipients({
               hasDifferentDetails={hasDifferentDetails}
               dateTimeOriginal={dateTimeOriginal}
               allDelivered={allDelivered}
+              isWiwiPrints={isWiwiPrints}
             />
           )}
           columnWidth={220}
@@ -61,6 +64,7 @@ export default function PrintsRecipients({
           hasDifferentDetails={hasDifferentDetails}
           dateTimeOriginal={dateTimeOriginal}
           allDelivered={allDelivered}
+          isWiwiPrints={isWiwiPrints}
         />
       )}
     </div>

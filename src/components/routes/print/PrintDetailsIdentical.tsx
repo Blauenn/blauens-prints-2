@@ -37,7 +37,7 @@ export default function PrintDetailsIdentical({ image, printJobs }: Props) {
   const iconSize = "text-xl"
 
   return (
-    <div className="flex flex-col gap-2 bg-surface text-foreground rounded-md shadow-md p-5">
+    <div className="w-full flex flex-col gap-2 bg-surface text-foreground rounded-md shadow-md p-5">
       {/* Print lab */}
       <div>
         <DetailLineStacked

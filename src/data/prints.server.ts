@@ -158,9 +158,25 @@ export type PrintJobDetails = {
   printJob: typeof printJobs.$inferSelect
   person: typeof people.$inferSelect
   printLab: typeof printLabs.$inferSelect | null
+  deliveredToPerson: {
+    id: number
+    facebook: string | null
+    facebookHandle: string | null
+    instagram: string | null
+  } | null
 }
 
 export async function getPrintDetails(imageId: number) {
+  const deliveredToPerson = db
+    .select({
+      id: people.id,
+      facebook: people.facebook,
+      facebookHandle: people.facebookHandle,
+      instagram: people.instagram,
+    })
+    .from(people)
+    .as("delivered_to_person")
+
   const printJobsWithRelations = sql<PrintJobDetails[]>`
     json_agg(
       json_build_object(
@@ -171,7 +187,8 @@ export async function getPrintDetails(imageId: number) {
           'paperType', ${printJobs.paperType},
           'sentToLabAt', ${printJobs.sentToLabAt},
           'receivedFromLabAt', ${printJobs.receivedFromLabAt},
-          'deliveredAt', ${printJobs.deliveredAt}
+          'deliveredAt', ${printJobs.deliveredAt},
+	  'deliveredTo', ${printJobs.deliveredTo}
         ),
         'person', json_build_object(
           'id', ${people.id},
@@ -179,6 +196,15 @@ export async function getPrintDetails(imageId: number) {
           'facebookHandle', ${people.facebookHandle},
           'instagram', ${people.instagram}
         ),
+	'deliveredToPerson', CASE
+	    WHEN ${deliveredToPerson.id} IS NULL THEN NULL
+	    ELSE json_build_object(
+		'id', ${deliveredToPerson.id},
+		'facebook', ${deliveredToPerson.facebook},
+		'facebookHandle', ${deliveredToPerson.facebookHandle},
+		'instagram', ${deliveredToPerson.instagram}
+	    )
+	END,
         'printLab', CASE
           WHEN ${printLabs.id} IS NOT NULL
           THEN to_jsonb(${printLabs})
@@ -197,6 +223,10 @@ export async function getPrintDetails(imageId: number) {
     .innerJoin(images, eq(printJobs.imageId, images.id))
     .innerJoin(people, eq(printJobs.personId, people.id))
     .leftJoin(printLabs, eq(printJobs.printLabId, printLabs.id))
+    .leftJoin(
+      deliveredToPerson,
+      eq(printJobs.deliveredTo, deliveredToPerson.id),
+    )
     .where(eq(printJobs.imageId, imageId))
     .groupBy(images.id)
 

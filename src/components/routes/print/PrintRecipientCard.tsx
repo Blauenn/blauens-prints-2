@@ -17,6 +17,7 @@ type Props = {
   hasDifferentDetails: boolean
   dateTimeOriginal: string | null
   allDelivered: boolean
+  isWiwiPrints?: boolean
 }
 
 export default function PrintRecipientCard({
@@ -25,8 +26,11 @@ export default function PrintRecipientCard({
   hasDifferentDetails,
   dateTimeOriginal,
   allDelivered,
+  isWiwiPrints = false,
 }: Props) {
   const { deliveredAt, receivedFromLabAt, sentToLabAt } = job.printJob
+
+  const person = isWiwiPrints ? job.deliveredToPerson : job.person
 
   let status
   let statusStyles
@@ -38,14 +42,15 @@ export default function PrintRecipientCard({
 
     // Only dim delivered prints...
     // when there's more than 1 person and not all is delivered
-    statusStyles = `bg-green-400/5 
-      ${printJobs.length > 1 && !allDelivered && "opacity-60"}`
+    statusStyles = `bg-green-400/5 ${printJobs.length > 1 && !allDelivered && "opacity-60"}`
 
     status = (
       <div className="flex items-center gap-2 md:gap-3 mb-2 text-green-600 font-semibold opacity-50">
         <CheckCircleIcon weight="fill" className="text-lg" />
         <div className="w-full flex items-center justify-between">
-          <p className="text-[12px] md:text-sm">Delivered</p>
+          <p className="text-[12px] md:text-sm">
+            {isWiwiPrints ? "Given away" : "Delivered"}
+          </p>
           <p className="text-[12px] md:text-sm">
             {!isNotDocumented ? deliveredDate : "N/A"}
           </p>
@@ -53,12 +58,14 @@ export default function PrintRecipientCard({
       </div>
     )
   } else if (receivedFromLabAt || sentToLabAt) {
-    statusStyles = "bg-highlight/20"
+    statusStyles = isWiwiPrints ? "bg-purple-400/20" : "bg-highlight/20"
 
     status = (
       <div className="flex items-center gap-2 md:gap-3 mb-2 text-foreground font-semibold opacity-50">
         <EnvelopeIcon weight="duotone" className="text-lg" />
-        <p className="text-[12px] md:text-sm">Not yet delivered</p>
+        <p className="text-[12px] md:text-sm">
+          {isWiwiPrints ? "Not yet given away" : "Not yet delivered"}
+        </p>
       </div>
     )
   } else {
@@ -77,37 +84,47 @@ export default function PrintRecipientCard({
 
   return (
     <div
-      className={`flex flex-col ${statusStyles} text-foreground rounded-md shadow-md px-5 py-4`}
+      className={`w-full flex flex-col ${statusStyles} text-foreground rounded-md shadow-md px-5 py-4`}
     >
       {/* Delivery status */}
       {status}
 
       {/* Person */}
       <div>
-        {job.person.facebook ? (
-          job.person.facebookHandle ? (
+        {person?.facebook ? (
+          person.facebookHandle ? (
             <a
-              href={`https://facebook.com/${job.person.facebookHandle}`}
+              href={`https://facebook.com/${person.facebookHandle}`}
               target="_blank"
               rel="nofollow noopener noreferrer"
               className={personClickableLinkStyles}
             >
-              {job.person.facebook}
+              {person.facebook}
             </a>
           ) : (
-            <h1 className="text-md md:text-lg font-black">
-              {job.person.facebook}
-            </h1>
+            <p className="text-md md:text-lg font-black">{person.facebook}</p>
           )
-        ) : job.person.instagram ? (
+        ) : person?.instagram ? (
           <a
-            href={`https://instagram.com/${job.person.instagram}`}
+            href={`https://instagram.com/${person.instagram}`}
             target="_blank"
             rel="nofollow noopener noreferrer"
             className={personClickableLinkStyles}
           >
-            {job.person.instagram}
+            {person.instagram}
           </a>
+        ) : isWiwiPrints ? (
+          <div>
+            {deliveredAt ? (
+              <p className="text-md md:text-lg font-black opacity-75">
+                Not documented
+              </p>
+            ) : (
+              <p className="text-md font-black italic">
+                You can request a random draw from Wiwi!
+              </p>
+            )}
+          </div>
         ) : null}
       </div>
 

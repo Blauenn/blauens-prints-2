@@ -12,7 +12,9 @@ type Props = {
 }
 
 export default function PrintInfo({ image, printJobs }: Props) {
-  const { datetimeOriginal, width, height, keywords } = image
+  const { categoryId, datetimeOriginal, width, height, keywords } = image
+
+  const isWiwiPrints = categoryId == 1
 
   function hasDifferentPrintDetails(printJobs: PrintJobDetails[]) {
     const first = printJobs[0]
@@ -47,6 +49,7 @@ export default function PrintInfo({ image, printJobs }: Props) {
       printJobs={printJobs}
       hasDifferentDetails={hasDifferentDetails}
       dateTimeOriginal={datetimeOriginal}
+      isWiwiPrints={isWiwiPrints}
     />
   )
   const printDetails = (

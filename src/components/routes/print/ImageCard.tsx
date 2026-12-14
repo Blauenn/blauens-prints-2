@@ -31,7 +31,9 @@ export default function ImageCard({ image, verticalImage }: Props) {
               className={`w-full h-full object-cover rounded-md bg-foreground/5`}
             />
           ) : (
-            <div className="w-full h-full flex items-center justify-center bg-foreground/10 rounded-md shadow-md px-4 aspect-3/2 md:aspect-2/3">
+            <div
+              className={`${verticalImage ? "aspect-2/3" : "aspect-3/2"} w-full h-full flex items-center justify-center bg-foreground/10 rounded-md shadow-md px-4 `}
+            >
               <div className="flex flex-col items-center justify-center gap-3 opacity-25">
                 <ImageBrokenIcon size={42} weight="duotone" />
                 <p className="text-xl text-center font-semibold text-foreground">
