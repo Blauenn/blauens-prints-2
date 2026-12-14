@@ -84,15 +84,21 @@ export default function PrintRecipientCard({
 
       {/* Person */}
       <div>
-        {job.person.facebookHandle ? (
-          <a
-            href={`https://facebook.com/${job.person.facebookHandle}`}
-            target="_blank"
-            rel="nofollow noopener noreferrer"
-            className={personClickableLinkStyles}
-          >
-            {job.person.facebook}
-          </a>
+        {job.person.facebook ? (
+          job.person.facebookHandle ? (
+            <a
+              href={`https://facebook.com/${job.person.facebookHandle}`}
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              className={personClickableLinkStyles}
+            >
+              {job.person.facebook}
+            </a>
+          ) : (
+            <h1 className="text-md md:text-lg font-black">
+              {job.person.facebook}
+            </h1>
+          )
         ) : job.person.instagram ? (
           <a
             href={`https://instagram.com/${job.person.instagram}`}
@@ -102,11 +108,7 @@ export default function PrintRecipientCard({
           >
             {job.person.instagram}
           </a>
-        ) : (
-          <h1 className="text-md md:text-lg font-black">
-            {job.person.facebook ?? job.person.instagram}
-          </h1>
-        )}
+        ) : null}
       </div>
 
       {/* Print information */}
