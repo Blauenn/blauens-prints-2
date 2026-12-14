@@ -99,7 +99,7 @@ export default function PrintImage({ print, searchQuery }: Props) {
               <p
                 className={`text-[11px] ${
                   searchQuery && firstMatch?.label === "Image number"
-                    ? "bg-highlight text-surface font-black rounded-md px-1"
+                    ? "bg-highlight text-surface font-black rounded-sm px-1"
                     : "opacity-50 font-semibold"
                 }`}
               >
