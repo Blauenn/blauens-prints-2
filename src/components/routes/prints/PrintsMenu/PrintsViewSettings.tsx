@@ -21,10 +21,10 @@ export default function PrintsViewSettings({ className }: Props) {
       trigger={
         <button type="button" className={className}>
           <EyeIcon weight="bold" className="text-xl" />
-          <p className="hidden md:block">View</p>
+          <p className="hidden lg:block">View</p>
         </button>
       }
-      className="w-64 bg-surface text-foreground rounded-md p-6 shadow-lg"
+      className="mt-2 w-64 bg-surface text-foreground rounded-md p-6 shadow-lg"
     >
       <div className="flex items-center gap-4 mb-4">
         <EyeIcon weight="bold" className="text-2xl" />

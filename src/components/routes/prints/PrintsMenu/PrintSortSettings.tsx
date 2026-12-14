@@ -23,10 +23,10 @@ export default function PrintSortSettings({ className }: Props) {
           ) : (
             <SortDescendingIcon weight="bold" className="text-xl" />
           )}
-          <p className="hidden md:block">Sort</p>
+          <p className="hidden lg:block">Sort</p>
         </button>
       }
-      className="w-64 bg-surface text-foreground rounded-md p-6 shadow-lg"
+      className="mt-2 w-64 bg-surface text-foreground rounded-md p-6 shadow-lg"
     >
       <div className="w-full flex items-center gap-5 mb-4">
         {/* Ascending or descending */}

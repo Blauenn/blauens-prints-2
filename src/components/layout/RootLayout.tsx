@@ -6,7 +6,7 @@ export default function RootLayout() {
     <div className="text-surface">
       <NavBar />
 
-      <main className="p-8 xl:py-8 xl:px-40 2xl:px-56">
+      <main className="pt-32 px-8 pb-8 xl:px-40 2xl:px-56">
         <Outlet />
       </main>
     </div>

@@ -21,7 +21,7 @@ export default function InputField({
 }: Props) {
   return (
     <div
-      className={`group w-full flex items-center gap-4 border border-surface/25 bg-foreground rounded-md px-4 py-2 focus-within:border-primary/50 ${className} transition-all duration-200`}
+      className={`group w-full flex items-center gap-4 border border-surface/25 bg-foreground text-surface rounded-md px-4 py-2 focus-within:border-primary/75 ${className} transition-all duration-200`}
     >
       <MagnifyingGlassIcon
         weight="bold"
