@@ -87,8 +87,8 @@ export default function PrintImage({ print, searchQuery }: Props) {
         >
           {/* Category + number */}
           {!imageOnly && (
-            <div className="flex items-center justify-between opacity-50 px-2 py-1.5">
-              <p className="text-[11px] font-semibold">
+            <div className="flex items-center justify-between px-2 py-1.5">
+              <p className="text-[11px] font-semibold opacity-50">
                 <span className="hidden @[160px]:inline">
                   {print.category.name}
                 </span>
@@ -96,7 +96,15 @@ export default function PrintImage({ print, searchQuery }: Props) {
                   {Categories[print.category.id - 1].name_short}
                 </span>
               </p>
-              <p className="text-[11px] font-semibold">{print.image.number}</p>
+              <p
+                className={`text-[11px] ${
+                  searchQuery && firstMatch?.label === "Image number"
+                    ? "bg-highlight text-surface font-black rounded-md px-1"
+                    : "opacity-50 font-semibold"
+                }`}
+              >
+                {print.image.number}
+              </p>
             </div>
           )}
 
@@ -145,23 +153,26 @@ export default function PrintImage({ print, searchQuery }: Props) {
             ))}
 
             {/* Matched search item*/}
-            {query && firstMatch && matchIcon && (
-              <>
-                {print.printJobs.length > 1 && (
-                  <HorizontalLine className="mt-1.5" />
-                )}
+            {query &&
+              firstMatch &&
+              firstMatch.label != "Image number" &&
+              matchIcon && (
+                <>
+                  {print.printJobs.length > 1 && (
+                    <HorizontalLine className="mt-1.5" />
+                  )}
 
-                <div className="flex items-center gap-1 text-highlight mt-1.5 opacity-80">
-                  <matchIcon.icon
-                    weight={matchIcon.weight}
-                    className="basis-[10%] text-[14px] mb-px"
-                  />
-                  <p className="basis-[90%] text-[11px] font-semibold">
-                    {firstMatch.value}
-                  </p>
-                </div>
-              </>
-            )}
+                  <div className="flex items-center gap-1 text-highlight mt-1.5 opacity-80">
+                    <matchIcon.icon
+                      weight={matchIcon.weight}
+                      className="basis-[10%] text-[14px] mb-px"
+                    />
+                    <p className="basis-[90%] text-[11px] font-semibold">
+                      {firstMatch.value}
+                    </p>
+                  </div>
+                </>
+              )}
           </div>
         )}
       </div>

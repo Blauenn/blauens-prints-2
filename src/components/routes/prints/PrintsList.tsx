@@ -195,7 +195,7 @@ export default function PrintsList() {
   return (
     <>
       <Masonry
-        key={`${showDelivered}-${activeSearchQuery}-${sortBy.join(",")}-${descending}`}
+        key={`${showDelivered}-${activeSearchQuery}-${sortBy.join(",")}-${descending}-${displayedPrints.map((print) => print.image.id).join(",")}`}
         items={displayedPrints}
         render={({ data: print }) => (
           <PrintImage print={print} searchQuery={activeSearchQuery} />
