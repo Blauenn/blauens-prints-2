@@ -55,8 +55,7 @@ export async function getPrints(
 ) {
   const pageSize = 30
   const offset = (page - 1) * pageSize
-  const query = searchQuery.trim()
-  const pattern = `%${query}%`
+  const searchTerms = searchQuery.trim().split(/\s+/).filter(Boolean)
 
   const printPeople = sql<PrintSummary["printJobs"]>`
     json_agg(
@@ -73,28 +72,34 @@ export async function getPrints(
     )
   `
 
-  const searchCondition = query
-    ? or(
-        sql`${images.number}::text ILIKE ${pattern}`,
-        ilike(images.filename, pattern),
-        sql`array_to_string(${images.keywords}, ' ') ILIKE ${pattern}`,
-        ilike(categories.name, pattern),
-        exists(
-          db
-            .select({ id: printJobs.id })
-            .from(printJobs)
-            .innerJoin(people, eq(printJobs.personId, people.id))
-            .where(
-              and(
-                eq(printJobs.imageId, images.id),
-                or(
-                  ilike(people.facebook, pattern),
-                  ilike(people.instagram, pattern),
+  const searchCondition = searchTerms.length
+    ? and(
+        ...searchTerms.map((term) => {
+          const pattern = `%${term}%`
+
+          return or(
+            sql`${images.number}::text ILIKE ${pattern}`,
+            ilike(images.filename, pattern),
+            sql`array_to_string(${images.keywords}, ' ') ILIKE ${pattern}`,
+            ilike(categories.name, pattern),
+            exists(
+              db
+                .select({ id: printJobs.id })
+                .from(printJobs)
+                .innerJoin(people, eq(printJobs.personId, people.id))
+                .where(
+                  and(
+                    eq(printJobs.imageId, images.id),
+                    or(
+                      ilike(people.facebook, pattern),
+                      ilike(people.instagram, pattern),
+                    ),
+                    showDelivered ? undefined : isNull(printJobs.deliveredAt),
+                  ),
                 ),
-                showDelivered ? undefined : isNull(printJobs.deliveredAt),
-              ),
             ),
-        ),
+          )
+        }),
       )
     : undefined
 

@@ -109,29 +109,36 @@ export default function PrintsList() {
   // Searched prints
   useDiscoveredPrintsSync(prints, activeSearchQuery, showDelivered)
 
-  const query = activeSearchQuery.trim().toLowerCase()
+  const searchTerms = activeSearchQuery
+    .trim()
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+
   const matchingDiscoveredPrints = [
     ...discoveredPrints,
     ...normalPrints,
     ...prints,
   ].filter((print) => {
-    return (
-      print.image.number?.toString().includes(query) ||
-      print.image.filename.toLowerCase().includes(query) ||
-      print.image.keywords?.some((keyword) =>
-        keyword.toLowerCase().includes(query),
-      ) ||
-      print.category.name.toLowerCase().includes(query) ||
-      print.printJobs.some(
-        ({ person }) =>
-          person.facebook?.toLowerCase().includes(query) ||
-          person.instagram?.toLowerCase().includes(query),
+    return searchTerms.every((term) => {
+      return (
+        print.image.number?.toString().includes(term) ||
+        print.image.filename.toLowerCase().includes(term) ||
+        print.image.keywords?.some((keyword) =>
+          keyword.toLowerCase().includes(term),
+        ) ||
+        print.category.name.toLowerCase().includes(term) ||
+        print.printJobs.some(
+          ({ person }) =>
+            person.facebook?.toLowerCase().includes(term) ||
+            person.instagram?.toLowerCase().includes(term),
+        )
       )
-    )
+    })
   })
 
   // All prints, with searched items
-  const mergedPrints = query
+  const mergedPrints = searchTerms
     ? mergePrints(matchingDiscoveredPrints, prints)
     : mergePrints(discoveredPrints, normalPrints, prints)
 
