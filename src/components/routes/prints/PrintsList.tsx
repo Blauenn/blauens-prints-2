@@ -33,7 +33,7 @@ export default function PrintsList() {
 
   const submittedQuery = usePrintsSearch((state) => state.submittedQuery)
 
-  const { debouncedValue } = useDebounce(searchQuery, 1000)
+  const { debouncedValue } = useDebounce(searchQuery, 800)
   const activeSearchQuery =
     searchQuery === ""
       ? ""
