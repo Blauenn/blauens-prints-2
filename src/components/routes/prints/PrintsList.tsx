@@ -2,7 +2,7 @@ import { Masonry } from "masonic"
 import PrintImage from "./PrintImage"
 import SkeletonPrintsList from "./skeletons/SkeletonPrintsList"
 import { usePrintsSearch } from "#/stores/usePrintsSearch"
-import { mergePrints } from "#/utils/mergePrints"
+import { mergePrints } from "#/utils/prints/mergePrints"
 import { SmileySadIcon, SpinnerIcon } from "@phosphor-icons/react"
 import { useDebounce } from "#/hooks/prints/search/useDebounce"
 import { useDiscoveredPrints } from "#/hooks/prints/search/useDiscoveredPrints"
@@ -13,8 +13,10 @@ import { useDiscoveredPrintsSync } from "#/hooks/prints/search/useDiscoveredPrin
 import { useEffect } from "react"
 import { useNavigate } from "@tanstack/react-router"
 import { usePrintsSort } from "#/stores/usePrintsSort"
-import type { PrintSummary } from "#/data/prints.server"
 import { usePrintsView } from "#/stores/usePrintsView"
+import { searchPrints } from "#/utils/prints/searchPrints"
+import { getLowestHandle } from "#/utils/prints/sortPrints"
+import { isNearBottom } from "#/utils/page"
 
 export default function PrintsList() {
   // Search stores
@@ -27,18 +29,8 @@ export default function PrintsList() {
 
   // Sort stores
   const descending = usePrintsSort((state) => state.descending)
-
-  const sortByDateTaken = usePrintsSort((state) => state.dateTaken)
   const sortByPerson = usePrintsSort((state) => state.person)
-
-  let sortBy = []
-
-  if (sortByDateTaken) {
-    sortBy.push("dateTaken")
-  }
-  if (sortByPerson) {
-    sortBy.push("person")
-  }
+  const sortBy = [sortByPerson ? "person" : "dateTaken"]
 
   const debouncedSearchQuery = useDebounce(searchQuery, 400)
   const activeSearchQuery = searchQuery === "" ? "" : debouncedSearchQuery
@@ -88,6 +80,7 @@ export default function PrintsList() {
     discoveredPrints,
   )
 
+  // Data fetching
   const {
     data,
     isPending,
@@ -105,51 +98,18 @@ export default function PrintsList() {
 
   // All prints
   const prints = data?.pages.flat() ?? []
-
-  // Searched prints
   useDiscoveredPrintsSync(prints, activeSearchQuery, showDelivered)
 
-  const searchTerms = activeSearchQuery
-    .trim()
-    .toLowerCase()
-    .split(/\s+/)
-    .filter(Boolean)
-
-  const matchingDiscoveredPrints = [
-    ...discoveredPrints,
-    ...normalPrints,
-    ...prints,
-  ].filter((print) => {
-    return searchTerms.every((term) => {
-      return (
-        print.image.number?.toString().includes(term) ||
-        print.image.filename.toLowerCase().includes(term) ||
-        print.image.keywords?.some((keyword) =>
-          keyword.toLowerCase().includes(term),
-        ) ||
-        print.category.name.toLowerCase().includes(term) ||
-        print.printJobs.some(
-          ({ person }) =>
-            person.facebook?.toLowerCase().includes(term) ||
-            person.instagram?.toLowerCase().includes(term),
-        )
-      )
-    })
-  })
+  const allPrints = mergePrints(discoveredPrints, normalPrints, prints)
 
   // All prints, with searched items
-  const mergedPrints = searchTerms
-    ? mergePrints(matchingDiscoveredPrints, prints)
-    : mergePrints(discoveredPrints, normalPrints, prints)
+  const hasSearchQuery = activeSearchQuery.trim().length > 0
+  const mergedPrints = hasSearchQuery
+    ? mergePrints(searchPrints(allPrints, activeSearchQuery), prints)
+    : allPrints
 
   const sortedPrints = [...mergedPrints].sort((a, b) => {
     if (sortByPerson) {
-      const getLowestHandle = (print: PrintSummary) =>
-        print.printJobs
-          .flatMap((job) => [job.person.facebook, job.person.instagram])
-          .filter((handle): handle is string => handle !== null)
-          .sort((a, b) => a.localeCompare(b))[0] ?? ""
-
       const personComparison = getLowestHandle(a).localeCompare(
         getLowestHandle(b),
       )
@@ -179,10 +139,6 @@ export default function PrintsList() {
   // instead of checking how much prints we have.
   useEffect(() => {
     function handleScroll() {
-      const isNearBottom =
-        window.innerHeight + window.scrollY >=
-        document.documentElement.scrollHeight - 200
-
       if (isNearBottom && hasNextPage && !isFetchingNextPage) {
         fetchNextPage()
       }
@@ -195,7 +151,7 @@ export default function PrintsList() {
     }
   }, [hasNextPage, isFetchingNextPage, fetchNextPage])
 
-  // HTML
+  // HTML - Page rendering
 
   if (isPending) {
     return <SkeletonPrintsList />
