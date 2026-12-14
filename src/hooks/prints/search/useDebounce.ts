@@ -11,5 +11,8 @@ export function useDebounce<T>(value: T, delay: number = 300) {
     return () => clearTimeout(timeout)
   }, [value, delay])
 
-  return debouncedValue
+  // Immediately
+  const flush = () => setDebouncedValue(value)
+
+  return { debouncedValue, flush }
 }

@@ -31,8 +31,15 @@ export default function PrintsList() {
   const sortByPerson = usePrintsSort((state) => state.person)
   const sortBy = [sortByPerson ? "person" : "dateTaken"]
 
-  const debouncedSearchQuery = useDebounce(searchQuery, 400)
-  const activeSearchQuery = searchQuery === "" ? "" : debouncedSearchQuery
+  const submittedQuery = usePrintsSearch((state) => state.submittedQuery)
+
+  const { debouncedValue } = useDebounce(searchQuery, 1000)
+  const activeSearchQuery =
+    searchQuery === ""
+      ? ""
+      : submittedQuery === searchQuery
+        ? submittedQuery
+        : debouncedValue
 
   const navigate = useNavigate({ from: "/prints" })
 

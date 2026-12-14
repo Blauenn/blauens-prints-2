@@ -8,6 +8,7 @@ type Props = {
   placeholder?: string
   name?: string
   className?: string
+  onKeyDown?: (e: React.KeyboardEvent<HTMLInputElement>) => void
   children?: ReactNode
 }
 
@@ -17,6 +18,7 @@ export default function InputField({
   placeholder = "",
   name = "",
   className = "",
+  onKeyDown,
   children,
 }: Props) {
   return (
@@ -33,6 +35,7 @@ export default function InputField({
         value={value}
         name={name}
         onChange={(e) => setValue(e.target.value)}
+        onKeyDown={onKeyDown}
         className="peer w-full border-none outline-none focus:ring-0"
       />
       {children}
