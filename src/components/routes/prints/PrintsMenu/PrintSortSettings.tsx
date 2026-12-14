@@ -18,7 +18,11 @@ export default function PrintSortSettings({ className }: Props) {
     <Popover
       trigger={
         <button type="button" className={className}>
-          <SortAscendingIcon weight="bold" className="text-xl" />
+          {!descending ? (
+            <SortAscendingIcon weight="bold" className="text-xl" />
+          ) : (
+            <SortDescendingIcon weight="bold" className="text-xl" />
+          )}
           <p className="hidden md:block">Sort</p>
         </button>
       }
@@ -50,7 +54,7 @@ export default function PrintSortSettings({ className }: Props) {
       </div>
 
       {/* Sort by */}
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-col gap-2">
         {/* Date taken */}
         <PrintsSortDateTaken />
 

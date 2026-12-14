@@ -2,7 +2,7 @@ import HorizontalLine from "#/components/ui/HorizontalLine"
 import { Categories } from "#/constants/categories"
 import type { getPrints } from "#/data/prints.server"
 import { usePrintsSort } from "#/stores/usePrintsSort"
-import { usePrintsStore } from "#/stores/usePrintsStore"
+import { usePrintsView } from "#/stores/usePrintsView"
 import {
   BookBookmarkIcon,
   CheckCircleIcon,
@@ -21,8 +21,8 @@ type Props = {
 }
 
 export default function PrintImage({ print, searchQuery }: Props) {
-  const dimDelivered = usePrintsStore((state) => state.dimDelivered)
-  const imageOnly = usePrintsStore((state) => state.imageOnly)
+  const dimDelivered = usePrintsView((state) => state.dimDelivered)
+  const imageOnly = usePrintsView((state) => state.imageOnly)
 
   const sortByPerson = usePrintsSort((state) => state.person)
 
@@ -105,7 +105,7 @@ export default function PrintImage({ print, searchQuery }: Props) {
             <img
               src={print.image.thumbnailUrl ?? print.image.imageUrl!}
               alt={print.image.filename}
-              className="w-full h-full object-cover rounded-md bg-foreground/5"
+              className="text-[10px] w-full h-full object-cover rounded-md bg-foreground/5"
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-foreground/5 rounded-md">

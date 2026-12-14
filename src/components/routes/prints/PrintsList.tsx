@@ -1,6 +1,5 @@
 import { Masonry } from "masonic"
 import PrintImage from "./PrintImage"
-import { usePrintsStore } from "#/stores/usePrintsStore"
 import SkeletonPrintsList from "./skeletons/SkeletonPrintsList"
 import { usePrintsSearch } from "#/stores/usePrintsSearch"
 import { mergePrints } from "#/utils/mergePrints"
@@ -15,11 +14,16 @@ import { useEffect } from "react"
 import { useNavigate } from "@tanstack/react-router"
 import { usePrintsSort } from "#/stores/usePrintsSort"
 import type { PrintSummary } from "#/data/prints.server"
+import { usePrintsView } from "#/stores/usePrintsView"
 
 export default function PrintsList() {
   // Search stores
   const searchQuery = usePrintsSearch((state) => state.searchQuery)
   const isInitialized = usePrintsSearch((state) => state.isInitialized)
+
+  // View stores
+  const showDelivered = usePrintsView((state) => state.showDelivered)
+  const setShowDelivered = usePrintsView((state) => state.setShowDelivered)
 
   // Sort stores
   const descending = usePrintsSort((state) => state.descending)
@@ -36,9 +40,7 @@ export default function PrintsList() {
     sortBy.push("person")
   }
 
-  const showDelivered = usePrintsStore((state) => state.showDelivered)
   const debouncedSearchQuery = useDebounce(searchQuery, 400)
-
   const activeSearchQuery = searchQuery === "" ? "" : debouncedSearchQuery
 
   const navigate = useNavigate({ from: "/prints" })
@@ -204,6 +206,21 @@ export default function PrintsList() {
           <p className="text-lg text-center font-semibold">
             No items matched your search
           </p>
+          {!showDelivered && (
+            <>
+              <p className="opacity-75">
+                Delivered images are currently hidden
+              </p>
+              <button
+                onClick={() => {
+                  setShowDelivered(true)
+                }}
+                className="bg-primary hover:bg-primary/50 text-foreground rounded-md px-4 py-2 transition-all duration-200 cursor-pointer"
+              >
+                Show delivered images
+              </button>
+            </>
+          )}
         </div>
       </div>
     )
@@ -235,31 +252,31 @@ export default function PrintsList() {
         ) : (
           <>
             {/* Items count */}
-            <div className="flex items-center justify-center gap-0.5 text-md font-semibold mb-6">
+            <p className="text-md font-semibold text-center mb-6 leading-10">
               {!activeSearchQuery ? (
                 <>
-                  <p>Displaying</p>
+                  Displaying
                   <span className="bg-primary/80 text-foreground rounded-md shadow-md px-2 py-1.5 mx-2">
                     {displayedPrints.length}
                   </span>
-                  <p>items.</p>
+                  items
                 </>
               ) : (
                 !hasNextPage && (
                   <>
-                    <p className="opacity-50">Searching for</p>
+                    <span className="opacity-50">Searching for</span>
                     <span className="bg-primary/80 text-foreground rounded-md shadow-md px-3 py-1.5 mx-2">
                       {activeSearchQuery}
                     </span>
-                    <p className="opacity-50">and found</p>
+                    <span className="opacity-50">and found</span>
                     <span className="bg-primary/80 text-foreground rounded-md shadow-md px-2 py-1.5 mx-2">
                       {displayedPrints.length}
                     </span>
-                    <p className="opacity-50">items.</p>
+                    <span className="opacity-50">items</span>
                   </>
                 )
               )}
-            </div>
+            </p>
           </>
         )}
       </div>

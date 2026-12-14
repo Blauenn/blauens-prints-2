@@ -1,6 +1,6 @@
 import CheckboxField from "#/components/ui/field/CheckboxField"
 import Popover from "#/components/ui/Popover"
-import { usePrintsStore } from "#/stores/usePrintsStore"
+import { usePrintsView } from "#/stores/usePrintsView"
 import { EyeIcon } from "@phosphor-icons/react"
 
 type Props = {
@@ -8,13 +8,13 @@ type Props = {
 }
 
 export default function PrintsViewSettings({ className }: Props) {
-  const showDelivered = usePrintsStore((state) => state.showDelivered)
-  const dimDelivered = usePrintsStore((state) => state.dimDelivered)
-  const imageOnly = usePrintsStore((state) => state.imageOnly)
+  const showDelivered = usePrintsView((state) => state.showDelivered)
+  const dimDelivered = usePrintsView((state) => state.dimDelivered)
+  const imageOnly = usePrintsView((state) => state.imageOnly)
 
-  const setShowDelivered = usePrintsStore((state) => state.setShowDelivered)
-  const setDimDelivered = usePrintsStore((state) => state.setDimDelivered)
-  const setImageOnly = usePrintsStore((state) => state.setImageOnly)
+  const setShowDelivered = usePrintsView((state) => state.setShowDelivered)
+  const setDimDelivered = usePrintsView((state) => state.setDimDelivered)
+  const setImageOnly = usePrintsView((state) => state.setImageOnly)
 
   return (
     <Popover

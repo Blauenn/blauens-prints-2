@@ -18,11 +18,21 @@ export const usePrintsSort = create<PrintsSortState>()(
       descending: true,
       setDescending: (value) => set({ descending: value }),
 
-      dateTaken: false,
-      setDateTaken: (value) => set({ dateTaken: value }),
+      // Only 1 of sort condition can be selected at 1 time.
+
+      dateTaken: true,
+      setDateTaken: (value) =>
+        set({
+          dateTaken: value,
+          ...(value && { person: false }),
+        }),
 
       person: false,
-      setPerson: (value) => set({ person: value }),
+      setPerson: (value) =>
+        set({
+          person: value,
+          ...(value && { dateTaken: false }),
+        }),
     }),
     {
       name: "prints-sort-settings",

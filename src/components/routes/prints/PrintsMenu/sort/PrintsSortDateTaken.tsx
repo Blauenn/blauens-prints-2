@@ -9,10 +9,10 @@ export default function PrintsSortDateTaken() {
     <button
       onClick={() => setDateTaken(!dateTaken)}
       className={`${dateTaken ? "opacity-100" : "opacity-50"}
-	    bg-primary hover:bg-primary/75 flex items-center justify-center gap-2 rounded-md px-2 py-2.5 transition-all duration-200 cursor-pointer`}
+	    bg-primary hover:bg-primary/75 flex items-center justify-center gap-2 rounded-md p-2.5 transition-all duration-200 cursor-pointer`}
     >
-      <ClockIcon weight="duotone" className="text-2xl" />
-      <p className="font-medium">Date taken</p>
+      <ClockIcon weight="duotone" className="text-xl" />
+      <p className="text-sm font-medium">Date taken</p>
     </button>
   )
 }
