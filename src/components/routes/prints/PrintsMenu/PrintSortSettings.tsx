@@ -1,10 +1,8 @@
 import Popover from "#/components/ui/Popover"
 import { usePrintsSort } from "#/stores/usePrintsSort"
-import {
-  ClockIcon,
-  SortAscendingIcon,
-  SortDescendingIcon,
-} from "@phosphor-icons/react"
+import { SortAscendingIcon, SortDescendingIcon } from "@phosphor-icons/react"
+import PrintsSortDateTaken from "./sort/PrintsSortDateTaken"
+import PrintsSortPerson from "./sort/PrintsSortPerson"
 type Props = {
   className?: string
 }
@@ -13,8 +11,8 @@ export default function PrintSortSettings({ className }: Props) {
   const descending = usePrintsSort((state) => state.descending)
   const setDescending = usePrintsSort((state) => state.setDescending)
 
-  const dateTaken = usePrintsSort((state) => state.dateTaken)
-  const setDateTaken = usePrintsSort((state) => state.setDateTaken)
+  const sortByDateTaken = usePrintsSort((state) => state.dateTaken)
+  const sortByPerson = usePrintsSort((state) => state.person)
 
   return (
     <Popover
@@ -29,8 +27,14 @@ export default function PrintSortSettings({ className }: Props) {
       <div className="w-full flex items-center gap-5 mb-4">
         {/* Ascending or descending */}
         <button
+          disabled={!sortByDateTaken && !sortByPerson}
           onClick={() => setDescending(!descending)}
-          className="basis-[15%] bg-primary hover:bg-primary/75 w-full h-auto flex items-center justify-center gap-3 rounded-md px-2 py-2.5 transition-all duration-200 cursor-pointer"
+          className={`${
+            sortByDateTaken || sortByPerson
+              ? "hover:bg-primary/75 cursor-pointer"
+              : "opacity-25 cursor-default"
+          }
+	      basis-[15%] bg-primary w-full h-auto flex items-center justify-center gap-3 rounded-md px-2 py-2.5 transition-all duration-200`}
         >
           {!descending ? (
             <>
@@ -45,15 +49,14 @@ export default function PrintSortSettings({ className }: Props) {
         <p className="basis-[85%] text-xl font-bold">Sort settings</p>
       </div>
 
-      {/* Date taken */}
-      <button
-        onClick={() => setDateTaken(!dateTaken)}
-        className={`${dateTaken ? "opacity-100" : "opacity-50"}
-	    bg-primary hover:bg-primary/75 w-full flex items-center justify-center gap-3 rounded-md px-2 py-2.5 transition-all duration-200 cursor-pointer`}
-      >
-        <ClockIcon weight="duotone" className="text-2xl" />
-        <p className="font-medium">Date taken</p>
-      </button>
+      {/* Sort by */}
+      <div className="flex flex-wrap gap-2">
+        {/* Date taken */}
+        <PrintsSortDateTaken />
+
+        {/* Person */}
+        <PrintsSortPerson />
+      </div>
     </Popover>
   )
 }

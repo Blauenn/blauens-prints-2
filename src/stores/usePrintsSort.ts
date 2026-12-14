@@ -7,6 +7,9 @@ type PrintsSortState = {
 
   dateTaken: boolean
   setDateTaken: (value: boolean) => void
+
+  person: boolean
+  setPerson: (value: boolean) => void
 }
 
 export const usePrintsSort = create<PrintsSortState>()(
@@ -17,6 +20,9 @@ export const usePrintsSort = create<PrintsSortState>()(
 
       dateTaken: false,
       setDateTaken: (value) => set({ dateTaken: value }),
+
+      person: false,
+      setPerson: (value) => set({ person: value }),
     }),
     {
       name: "prints-sort-settings",

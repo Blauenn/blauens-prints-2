@@ -1,6 +1,7 @@
 import HorizontalLine from "#/components/ui/HorizontalLine"
 import { Categories } from "#/constants/categories"
 import type { getPrints } from "#/data/prints.server"
+import { usePrintsSort } from "#/stores/usePrintsSort"
 import { usePrintsStore } from "#/stores/usePrintsStore"
 import {
   BookBookmarkIcon,
@@ -22,6 +23,8 @@ type Props = {
 export default function PrintImage({ print, searchQuery }: Props) {
   const dimDelivered = usePrintsStore((state) => state.dimDelivered)
   const imageOnly = usePrintsStore((state) => state.imageOnly)
+
+  const sortByPerson = usePrintsSort((state) => state.person)
 
   const query = searchQuery.trim().toLowerCase()
 
@@ -56,6 +59,16 @@ export default function PrintImage({ print, searchQuery }: Props) {
   const allDelivered = print.printJobs.every(
     (job) => job.printJob.deliveredAt !== null,
   )
+
+  // Only sort when sortedByPerson is enabled
+  const sortedPrintJobs = sortByPerson
+    ? [...print.printJobs].sort((a, b) => {
+        const handleA = a.person.facebook || a.person.instagram || ""
+        const handleB = b.person.facebook || b.person.instagram || ""
+
+        return handleA.localeCompare(handleB)
+      })
+    : print.printJobs
 
   return (
     <Link to="/prints/$id" params={{ id: String(print.image.id) }}>
@@ -109,7 +122,7 @@ export default function PrintImage({ print, searchQuery }: Props) {
         {/* Names */}
         {!imageOnly && (
           <div className="flex flex-col px-2 py-2">
-            {print.printJobs.map((job) => (
+            {sortedPrintJobs.map((job) => (
               <div
                 key={job.printJob.personId}
                 className={`${job.printJob.deliveredAt && "opacity-40"}

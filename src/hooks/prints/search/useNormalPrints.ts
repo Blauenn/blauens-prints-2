@@ -1,9 +1,13 @@
 import { useInfiniteQuery } from "@tanstack/react-query"
 import { getPrintsFn } from "@/data/prints.functions"
 
-export function useNormalPrints(showDelivered: boolean) {
+export function useNormalPrints(
+  showDelivered: boolean,
+  sortBy: string[],
+  descending: boolean,
+) {
   return useInfiniteQuery({
-    queryKey: ["prints", [], "", showDelivered],
+    queryKey: ["prints", [], "", showDelivered, sortBy, descending],
     queryFn: ({ pageParam }) =>
       getPrintsFn({
         data: {
@@ -11,6 +15,8 @@ export function useNormalPrints(showDelivered: boolean) {
           existingIds: [],
           searchQuery: "",
           showDelivered,
+          sortBy,
+          descending,
         },
       }),
     initialPageParam: 1,

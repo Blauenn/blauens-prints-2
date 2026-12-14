@@ -130,11 +130,19 @@ export async function getPrints(
     )
     .groupBy(images.id, categories.id)
     .orderBy(
-      sortBy.includes("dateTaken")
-        ? descending
-          ? desc(images.datetimeOriginal)
-          : asc(images.datetimeOriginal)
-        : desc(images.datetimeOriginal),
+      ...(sortBy.includes("person") && !sortBy.includes("dateTaken")
+        ? [
+            descending
+              ? desc(sql`MIN(LEAST(${people.facebook}, ${people.instagram}))`)
+              : asc(sql`MIN(LEAST(${people.facebook}, ${people.instagram}))`),
+          ]
+        : [
+            sortBy.includes("dateTaken")
+              ? descending
+                ? desc(images.datetimeOriginal)
+                : asc(images.datetimeOriginal)
+              : desc(images.datetimeOriginal),
+          ]),
       desc(images.id),
     )
     .limit(pageSize)

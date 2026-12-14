@@ -14,6 +14,7 @@ import { useDiscoveredPrintsSync } from "#/hooks/prints/search/useDiscoveredPrin
 import { useEffect } from "react"
 import { useNavigate } from "@tanstack/react-router"
 import { usePrintsSort } from "#/stores/usePrintsSort"
+import type { PrintSummary } from "#/data/prints.server"
 
 export default function PrintsList() {
   // Search stores
@@ -23,7 +24,17 @@ export default function PrintsList() {
   // Sort stores
   const descending = usePrintsSort((state) => state.descending)
 
-  const dateTaken = usePrintsSort((state) => state.dateTaken)
+  const sortByDateTaken = usePrintsSort((state) => state.dateTaken)
+  const sortByPerson = usePrintsSort((state) => state.person)
+
+  let sortBy = []
+
+  if (sortByDateTaken) {
+    sortBy.push("dateTaken")
+  }
+  if (sortByPerson) {
+    sortBy.push("person")
+  }
 
   const showDelivered = usePrintsStore((state) => state.showDelivered)
   const debouncedSearchQuery = useDebounce(searchQuery, 400)
@@ -52,7 +63,11 @@ export default function PrintsList() {
   // This is to reduce the size of the request sent by the client.
 
   // Normal prints: The prints that are fetched by pagination (normal behavior).
-  const { data: normalPrintData } = useNormalPrints(showDelivered)
+  const { data: normalPrintData } = useNormalPrints(
+    showDelivered,
+    sortBy,
+    descending,
+  )
 
   const normalPrints = normalPrintData?.pages.flat() ?? []
   const normalPrintIds = normalPrints.map((print) => print.image.id)
@@ -70,8 +85,6 @@ export default function PrintsList() {
     normalPrintIds,
     discoveredPrints,
   )
-
-  const sortBy = dateTaken ? ["dateTaken"] : []
 
   const {
     data,
@@ -121,6 +134,22 @@ export default function PrintsList() {
     : mergePrints(discoveredPrints, normalPrints, prints)
 
   const sortedPrints = [...mergedPrints].sort((a, b) => {
+    if (sortByPerson) {
+      const getLowestHandle = (print: PrintSummary) =>
+        print.printJobs
+          .flatMap((job) => [job.person.facebook, job.person.instagram])
+          .filter((handle): handle is string => handle !== null)
+          .sort((a, b) => a.localeCompare(b))[0] ?? ""
+
+      const personComparison = getLowestHandle(a).localeCompare(
+        getLowestHandle(b),
+      )
+
+      if (personComparison !== 0) {
+        return descending ? -personComparison : personComparison
+      }
+    }
+
     const dateA = a.image.datetimeOriginal
     const dateB = b.image.datetimeOriginal
 
@@ -183,7 +212,7 @@ export default function PrintsList() {
   return (
     <>
       <Masonry
-        key={`${showDelivered}-${activeSearchQuery}`}
+        key={`${showDelivered}-${activeSearchQuery}-${sortBy.join(",")}-${descending}`}
         items={displayedPrints}
         render={({ data: print }) => (
           <PrintImage print={print} searchQuery={activeSearchQuery} />
