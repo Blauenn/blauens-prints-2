@@ -120,7 +120,7 @@ export default function PrintRecipientCard({
                 Not documented
               </p>
             ) : (
-              <p className="text-md font-black italic">
+              <p className="text-md font-bold italic opacity-90">
                 You can request a random draw from Wiwi!
               </p>
             )}

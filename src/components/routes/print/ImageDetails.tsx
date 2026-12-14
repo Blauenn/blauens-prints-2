@@ -11,7 +11,6 @@ import {
   LightningSlashIcon,
   MountainsIcon,
   TimerIcon,
-  UserCircleIcon,
 } from "@phosphor-icons/react"
 import DetailLine from "./DetailLine"
 import { shutterSpeed } from "#/utils/image"
@@ -37,11 +36,10 @@ export default function ImageDetails({ image }: Props) {
     iso,
     shotFocalLength,
     flash,
+    photographer,
+    copyright,
     datetimeOriginal,
   } = image
-
-  const photographer: string = "Nawee Wiwi"
-  const copyright: string = "naweewiwi.02"
 
   const capturedDate = datetimeOriginal
     ? new Date(datetimeOriginal).toLocaleString("en-GB", {
@@ -139,29 +137,38 @@ export default function ImageDetails({ image }: Props) {
 
       <HorizontalLine className="my-2" />
 
-      {/* Photographer */}
-      <DetailLine
-        icon={<UserCircleIcon weight="duotone" className={`${iconSize}`} />}
-        label="Photographed by"
-        value={photographer}
-      />
+      <div className="flex flex-col gap-2">
+        {(photographer || copyright) && (
+          <div className="flex flex-col gap-2 mb-2">
+            {/* Photographer */}
+            {photographer && (
+              <DetailLine
+                icon={<CameraIcon weight="duotone" className={`${iconSize}`} />}
+                label="Photographed by"
+                value={photographer}
+              />
+            )}
 
-      {/* Copyright */}
-      {photographer != copyright && (
+            {/* Copyright */}
+            {copyright && (
+              <DetailLine
+                icon={
+                  <CopyrightIcon weight="duotone" className={`${iconSize}`} />
+                }
+                label="Copyright"
+                value={copyright}
+              />
+            )}
+          </div>
+        )}
+
+        {/* Captured date */}
         <DetailLine
-          icon={<CopyrightIcon weight="duotone" className={`${iconSize}`} />}
-          label="Copyright"
-          value={copyright}
+          icon={<ClockIcon weight="duotone" className={`${iconSize}`} />}
+          label="Captured date"
+          value={`${capturedDate}`}
         />
-      )}
-
-      {/* Captured date */}
-      <DetailLine
-        icon={<ClockIcon weight="duotone" className={`${iconSize}`} />}
-        label="Captured date"
-        value={`${capturedDate}`}
-        className="mt-2"
-      />
+      </div>
     </div>
   )
 }

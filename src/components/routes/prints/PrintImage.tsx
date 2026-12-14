@@ -5,7 +5,9 @@ import { usePrintsSort } from "#/stores/usePrintsSort"
 import { usePrintsView } from "#/stores/usePrintsView"
 import {
   BookBookmarkIcon,
+  CameraIcon,
   CheckCircleIcon,
+  CopyrightIcon,
   FacebookLogoIcon,
   FileTextIcon,
   HashIcon,
@@ -29,18 +31,22 @@ export default function PrintImage({ print, searchQuery }: Props) {
   const query = searchQuery.trim().toLowerCase()
 
   const matchIcons = {
-    "Image number": { icon: HashIcon, weight: "bold" },
-    Filename: { icon: FileTextIcon, weight: "bold" },
     Category: { icon: TagIcon, weight: "bold" },
+    "Image number": { icon: HashIcon, weight: "bold" },
+    Photographer: { icon: CameraIcon, weight: "fill" },
+    Copyright: { icon: CopyrightIcon, weight: "fill" },
+    Filename: { icon: FileTextIcon, weight: "bold" },
     Keyword: { icon: BookBookmarkIcon, weight: "bold" },
     Facebook: { icon: FacebookLogoIcon, weight: "fill" },
     Instagram: { icon: InstagramLogoIcon, weight: "fill" },
   } as const
 
   const matchedValues = [
-    { label: "Image number", value: print.image.number?.toString() },
-    { label: "Filename", value: print.image.filename },
     { label: "Category", value: print.category.name },
+    { label: "Image number", value: print.image.number?.toString() },
+    { label: "Photographer", value: print.image.photographer },
+    { label: "Copyright", value: print.image.copyright },
+    { label: "Filename", value: print.image.filename },
     ...(print.image.keywords ?? []).map((keyword) => ({
       label: "Keyword",
       value: keyword,

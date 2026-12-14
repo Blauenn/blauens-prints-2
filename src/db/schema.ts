@@ -5,10 +5,10 @@ import {
   varchar,
   foreignKey,
   integer,
+  timestamp,
   numeric,
   real,
   boolean,
-  timestamp,
   text,
 } from "drizzle-orm/pg-core"
 
@@ -37,41 +37,6 @@ export const people = pgTable(
   (table) => [
     unique("people_facebook_handle_unique").on(table.facebookHandle),
     unique("people_instagram_unique").on(table.instagram),
-  ],
-)
-
-export const images = pgTable(
-  "images",
-  {
-    id: serial().primaryKey().notNull(),
-    categoryId: integer("category_id").notNull(),
-    filename: varchar({ length: 255 }).notNull(),
-    number: integer(),
-    imageUrl: varchar("image_url", { length: 255 }).notNull(),
-    thumbnailUrl: varchar("thumbnail_url", { length: 255 }),
-    width: integer(),
-    height: integer(),
-    cameraName: varchar("camera_name", { length: 64 }),
-    cameraModel: varchar("camera_model", { length: 64 }),
-    lensModel: varchar("lens_model", { length: 64 }),
-    iso: integer(),
-    exposureTime: numeric("exposure_time"),
-    aperture: real(),
-    shotFocalLength: real("shot_focal_length"),
-    flash: boolean(),
-    datetimeOriginal: timestamp("datetime_original", { mode: "string" }),
-    keywords: text().array(),
-  },
-  (table) => [
-    foreignKey({
-      columns: [table.categoryId],
-      foreignColumns: [categories.id],
-      name: "images_category_id_categories_id_fk",
-    }),
-    unique("images_category_id_number_unique").on(
-      table.categoryId,
-      table.number,
-    ),
   ],
 )
 
@@ -110,5 +75,42 @@ export const printJobs = pgTable(
       foreignColumns: [people.id],
       name: "print_jobs_delivered_to_fkey",
     }),
+  ],
+)
+
+export const images = pgTable(
+  "images",
+  {
+    id: serial().primaryKey().notNull(),
+    categoryId: integer("category_id").notNull(),
+    filename: varchar({ length: 255 }).notNull(),
+    number: integer(),
+    imageUrl: varchar("image_url", { length: 255 }).notNull(),
+    thumbnailUrl: varchar("thumbnail_url", { length: 255 }),
+    width: integer(),
+    height: integer(),
+    cameraName: varchar("camera_name", { length: 64 }),
+    cameraModel: varchar("camera_model", { length: 64 }),
+    lensModel: varchar("lens_model", { length: 64 }),
+    iso: integer(),
+    exposureTime: numeric("exposure_time"),
+    aperture: real(),
+    shotFocalLength: real("shot_focal_length"),
+    flash: boolean(),
+    datetimeOriginal: timestamp("datetime_original", { mode: "string" }),
+    keywords: text().array(),
+    photographer: varchar({ length: 64 }),
+    copyright: varchar({ length: 64 }),
+  },
+  (table) => [
+    foreignKey({
+      columns: [table.categoryId],
+      foreignColumns: [categories.id],
+      name: "images_category_id_categories_id_fk",
+    }),
+    unique("images_category_id_number_unique").on(
+      table.categoryId,
+      table.number,
+    ),
   ],
 )

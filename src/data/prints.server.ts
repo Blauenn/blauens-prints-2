@@ -13,6 +13,7 @@ import {
 
 import { db } from "#/db"
 import { categories, images, people, printJobs, printLabs } from "#/db/schema"
+import { copyrightSkip, photographerSkip } from "#/constants/search"
 
 // TODO: Normarlize keywords after fetching.
 // changing &amp; to a normal &
@@ -27,6 +28,8 @@ export type PrintSummary = {
     height: number | null
     number: number | null
     keywords: string[] | null
+    photographer: string | null
+    copyright: string | null
     datetimeOriginal: string | null
   }
   category: {
@@ -72,16 +75,27 @@ export async function getPrints(
     )
   `
 
+  const skipPhotographer = searchTerms.some((term) =>
+    photographerSkip.some((skip) => term.includes(skip)),
+  )
+
+  const skipCopyright = searchTerms.some((term) =>
+    copyrightSkip.some((skip) => term.includes(skip)),
+  )
+
   const searchCondition = searchTerms.length
     ? and(
         ...searchTerms.map((term) => {
           const pattern = `%${term}%`
 
           return or(
+            ilike(categories.name, pattern),
             sql`${images.number}::text ILIKE ${pattern}`,
+            // If the search term contains nawee, skip the photographer and copyright lookup
+            ...(!skipPhotographer ? [ilike(images.photographer, pattern)] : []),
+            ...(!skipCopyright ? [ilike(images.copyright, pattern)] : []),
             ilike(images.filename, pattern),
             sql`array_to_string(${images.keywords}, ' ') ILIKE ${pattern}`,
-            ilike(categories.name, pattern),
             exists(
               db
                 .select({ id: printJobs.id })
@@ -114,6 +128,8 @@ export async function getPrints(
         height: images.height,
         number: images.number,
         keywords: images.keywords,
+        photographer: images.photographer,
+        copyright: images.copyright,
         datetimeOriginal: images.datetimeOriginal,
       },
       category: {

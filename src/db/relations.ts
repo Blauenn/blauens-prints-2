@@ -1,17 +1,5 @@
 import { relations } from "drizzle-orm/relations"
-import { categories, images, printJobs, people, printLabs } from "./schema"
-
-export const imagesRelations = relations(images, ({ one, many }) => ({
-  category: one(categories, {
-    fields: [images.categoryId],
-    references: [categories.id],
-  }),
-  printJobs: many(printJobs),
-}))
-
-export const categoriesRelations = relations(categories, ({ many }) => ({
-  images: many(images),
-}))
+import { images, printJobs, people, printLabs, categories } from "./schema"
 
 export const printJobsRelations = relations(printJobs, ({ one }) => ({
   image: one(images, {
@@ -34,6 +22,14 @@ export const printJobsRelations = relations(printJobs, ({ one }) => ({
   }),
 }))
 
+export const imagesRelations = relations(images, ({ one, many }) => ({
+  printJobs: many(printJobs),
+  category: one(categories, {
+    fields: [images.categoryId],
+    references: [categories.id],
+  }),
+}))
+
 export const peopleRelations = relations(people, ({ many }) => ({
   printJobs_personId: many(printJobs, {
     relationName: "printJobs_personId_people_id",
@@ -45,4 +41,8 @@ export const peopleRelations = relations(people, ({ many }) => ({
 
 export const printLabsRelations = relations(printLabs, ({ many }) => ({
   printJobs: many(printJobs),
+}))
+
+export const categoriesRelations = relations(categories, ({ many }) => ({
+  images: many(images),
 }))
