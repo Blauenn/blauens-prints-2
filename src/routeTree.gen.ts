@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as PrintsRouteImport } from './routes/prints'
 import { Route as PrintsIndexRouteImport } from './routes/prints/index'
 import { Route as PrintsIdRouteImport } from './routes/prints/$id'
-import { Route as SettingsIndexRouteImport } from './routes/settings/index'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -35,24 +34,17 @@ const PrintsIdRoute = PrintsIdRouteImport.update({
   path: '/$id',
   getParentRoute: () => PrintsRoute,
 } as any)
-const SettingsIndexRoute = SettingsIndexRouteImport.update({
-  id: '/settings/',
-  path: '/settings/',
-  getParentRoute: () => rootRouteImport,
-} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/prints': typeof PrintsRouteWithChildren
   '/prints/$id': typeof PrintsIdRoute
   '/prints/': typeof PrintsIndexRoute
-  '/settings/': typeof SettingsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/prints/$id': typeof PrintsIdRoute
   '/prints': typeof PrintsIndexRoute
-  '/settings': typeof SettingsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -60,20 +52,18 @@ export interface FileRoutesById {
   '/prints': typeof PrintsRouteWithChildren
   '/prints/$id': typeof PrintsIdRoute
   '/prints/': typeof PrintsIndexRoute
-  '/settings/': typeof SettingsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/prints' | '/prints/$id' | '/prints/' | '/settings/'
+  fullPaths: '/' | '/prints' | '/prints/$id' | '/prints/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/prints/$id' | '/prints' | '/settings'
-  id: '__root__' | '/' | '/prints' | '/prints/$id' | '/prints/' | '/settings/'
+  to: '/' | '/prints/$id' | '/prints'
+  id: '__root__' | '/' | '/prints' | '/prints/$id' | '/prints/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   PrintsRoute: typeof PrintsRouteWithChildren
-  SettingsIndexRoute: typeof SettingsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -106,13 +96,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PrintsIdRouteImport
       parentRoute: typeof PrintsRoute
     }
-    '/settings/': {
-      id: '/settings/'
-      path: '/settings'
-      fullPath: '/settings/'
-      preLoaderRoute: typeof SettingsIndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
   }
 }
 
@@ -132,7 +115,6 @@ const PrintsRouteWithChildren =
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   PrintsRoute: PrintsRouteWithChildren,
-  SettingsIndexRoute: SettingsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

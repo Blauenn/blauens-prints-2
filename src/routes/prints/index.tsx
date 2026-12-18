@@ -1,12 +1,15 @@
 import PrintsList from "#/components/routes/prints/PrintsList"
-import PrintsSearchBar from "#/components/routes/prints/PrintsSearchBar"
 import ScrollToTopButton from "#/components/ui/ScrollToTopButton"
 import { usePrintsSearch } from "#/stores/usePrintsSearch"
 import { createFileRoute } from "@tanstack/react-router"
 import { useEffect, useState } from "react"
 
+type PrintsSearch = {
+  search?: string
+}
+
 export const Route = createFileRoute("/prints/")({
-  validateSearch: (search: Record<string, unknown>) => ({
+  validateSearch: (search: Record<string, unknown>): PrintsSearch => ({
     search: typeof search.search === "string" ? search.search : undefined,
   }),
   component: RouteComponent,
