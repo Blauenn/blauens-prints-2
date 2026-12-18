@@ -22,23 +22,19 @@ export default function RecentlyAdded() {
 
   const { data: images = [], isPending } = useRecentlyAdded(amount)
 
-  if (isPending) return null
+  if (isPending) return <SkeletonRecentlyAdded />
 
   return (
     <div className="w-full flex flex-col">
-      {!isPending ? (
-        <Masonry
-          key={`${images.map((image) => image.id).join(",")}${amount}`}
-          items={images}
-          render={({ data: image }) => <RecentlyAddedImage image={image} />}
-          columnWidth={128}
-          columnGutter={8}
-          rowGutter={8}
-          itemKey={(image) => image.id}
-        />
-      ) : (
-        <SkeletonRecentlyAdded amount={amount} />
-      )}
+      <Masonry
+        key={`${images.map((image) => image.id).join(",")}${amount}`}
+        items={images}
+        render={({ data: image }) => <RecentlyAddedImage image={image} />}
+        columnWidth={128}
+        columnGutter={8}
+        rowGutter={8}
+        itemKey={(image) => image.id}
+      />
     </div>
   )
 }

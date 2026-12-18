@@ -1,13 +1,9 @@
-type Props = {
-  amount: number
-}
-
-export default function SkeletonRecentlyAdded({ amount }: Props) {
+export default function SkeletonRecentlyAdded() {
   const heights = [160, 220, 180, 240, 150, 200, 230, 170]
 
   return (
     <div className="w-full [column-width:128px] gap-x-2">
-      {Array.from({ length: amount }, (_, index) => (
+      {Array.from({ length: 128 }, (_, index) => (
         <div
           key={index}
           className="break-inside-avoid mb-2 rounded-md overflow-hidden bg-surface shadow-md shadow-surface/25"
