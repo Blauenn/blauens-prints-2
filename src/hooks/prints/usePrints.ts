@@ -5,7 +5,6 @@ import { getPrintsFn } from "#/data/prints.functions"
 export function usePrints(
   existingIds: number[],
   searchQuery: string,
-  showDelivered: boolean,
   sortBy: string[],
   descending: boolean,
 ) {
@@ -14,7 +13,6 @@ export function usePrints(
       "prints",
       searchQuery.trim() ? existingIds : [],
       searchQuery,
-      showDelivered,
       sortBy,
       descending,
     ],
@@ -24,7 +22,6 @@ export function usePrints(
           page: pageParam,
           existingIds,
           searchQuery,
-          showDelivered,
           sortBy,
           descending,
         },

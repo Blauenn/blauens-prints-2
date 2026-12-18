@@ -5,7 +5,6 @@ import type { PrintSummary } from "#/data/prints.server"
 export function useDiscoveredPrintsSync(
   prints: PrintSummary[],
   searchQuery: string,
-  showDelivered: boolean,
 ) {
   const queryClient = useQueryClient()
 
@@ -13,7 +12,7 @@ export function useDiscoveredPrintsSync(
     if (!searchQuery.trim() || prints.length === 0) return
 
     queryClient.setQueryData<PrintSummary[]>(
-      ["discovered-prints", showDelivered],
+      ["discovered-prints"],
       (old = []) => {
         const uniquePrints = new Map(
           [...old, ...prints].map((print) => [print.image.id, print]),
@@ -33,5 +32,5 @@ export function useDiscoveredPrintsSync(
         })
       },
     )
-  }, [prints, searchQuery, showDelivered, queryClient])
+  }, [prints, searchQuery, queryClient])
 }

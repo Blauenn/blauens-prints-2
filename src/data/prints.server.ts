@@ -3,7 +3,6 @@ import {
   sql,
   eq,
   desc,
-  isNull,
   and,
   or,
   ilike,
@@ -52,7 +51,6 @@ export async function getPrints(
   page: number = 1,
   existingIds: number[],
   searchQuery: string = "",
-  showDelivered: boolean,
   sortBy: string[],
   descending: boolean,
 ) {
@@ -108,7 +106,6 @@ export async function getPrints(
                       ilike(people.facebook, pattern),
                       ilike(people.instagram, pattern),
                     ),
-                    showDelivered ? undefined : isNull(printJobs.deliveredAt),
                   ),
                 ),
             ),
@@ -144,7 +141,6 @@ export async function getPrints(
     .innerJoin(people, eq(printJobs.personId, people.id))
     .where(
       and(
-        showDelivered ? undefined : isNull(printJobs.deliveredAt),
         existingIds.length > 0 ? notInArray(images.id, existingIds) : undefined,
         searchCondition,
       ),

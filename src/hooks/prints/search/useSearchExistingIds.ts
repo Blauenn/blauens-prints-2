@@ -3,7 +3,6 @@ import { useEffect, useState } from "react"
 
 export function useSearchExistingIds(
   searchQuery: string,
-  showDelivered: boolean,
   normalPrintIds: number[],
   discoveredPrints: PrintSummary[],
 ) {
@@ -21,7 +20,7 @@ export function useSearchExistingIds(
         ...discoveredPrints.map((print) => print.image.id),
       ]),
     ])
-  }, [searchQuery, showDelivered])
+  }, [searchQuery])
 
   return searchExistingIds
 }

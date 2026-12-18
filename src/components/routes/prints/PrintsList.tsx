@@ -63,11 +63,7 @@ export default function PrintsList() {
   // This is to reduce the size of the request sent by the client.
 
   // Normal prints: The prints that are fetched by pagination (normal behavior).
-  const { data: normalPrintData } = useNormalPrints(
-    showDelivered,
-    sortBy,
-    descending,
-  )
+  const { data: normalPrintData } = useNormalPrints(sortBy, descending)
 
   const normalPrints = normalPrintData?.pages.flat() ?? []
   const normalPrintIds = normalPrints.map((print) => print.image.id)
@@ -81,7 +77,6 @@ export default function PrintsList() {
 
   const searchExistingIds = useSearchExistingIds(
     activeSearchQuery,
-    showDelivered,
     normalPrintIds,
     discoveredPrints,
   )
@@ -94,17 +89,11 @@ export default function PrintsList() {
     fetchNextPage,
     hasNextPage,
     isFetchingNextPage,
-  } = usePrints(
-    searchExistingIds,
-    activeSearchQuery,
-    showDelivered,
-    sortBy,
-    descending,
-  )
+  } = usePrints(searchExistingIds, activeSearchQuery, sortBy, descending)
 
   // All prints
   const prints = data?.pages.flat() ?? []
-  useDiscoveredPrintsSync(prints, activeSearchQuery, showDelivered)
+  useDiscoveredPrintsSync(prints, activeSearchQuery)
 
   const allPrints = mergePrints(discoveredPrints, normalPrints, prints)
 
@@ -139,7 +128,14 @@ export default function PrintsList() {
   })
 
   // The final prints to be displayed
-  const displayedPrints = sortedPrints
+  const displayedPrints = sortedPrints.filter(
+    (image) =>
+      showDelivered ||
+      !image.printJobs.some((job) => job.printJob.deliveredAt !== null),
+  )
+
+  const hasHiddenDeliveredImages =
+    !showDelivered && sortedPrints.length > displayedPrints.length
 
   // Load more when user scrolls to the end of the page...
   // instead of checking how much prints we have.
@@ -179,21 +175,6 @@ export default function PrintsList() {
           <p className="text-lg text-center font-semibold">
             No items matched your search
           </p>
-          {!showDelivered && (
-            <>
-              <p className="opacity-75">
-                Delivered images are currently hidden
-              </p>
-              <button
-                onClick={() => {
-                  setShowDelivered(true)
-                }}
-                className="bg-primary hover:bg-primary/50 text-foreground rounded-md px-4 py-2 transition-all duration-200 cursor-pointer"
-              >
-                Show delivered images
-              </button>
-            </>
-          )}
         </div>
       </div>
     )
@@ -225,7 +206,7 @@ export default function PrintsList() {
         ) : (
           <>
             {/* Items count */}
-            <p className="text-md font-semibold text-center mb-6 leading-10">
+            <p className="text-md font-semibold text-center mb-4 leading-10">
               {!activeSearchQuery ? (
                 <>
                   Displaying
@@ -252,6 +233,20 @@ export default function PrintsList() {
                 )
               )}
             </p>
+
+            {hasHiddenDeliveredImages && (
+              <div className="flex justify-center">
+                <p className="text-sm opacity-60">
+                  Delivered images are currently hidden.
+                  <span
+                    onClick={() => setShowDelivered(true)}
+                    className="ml-2 text-primary hover:text-primary/50 underline rounded-md transition-all duration-200 cursor-pointer"
+                  >
+                    Show delivered images
+                  </span>
+                </p>
+              </div>
+            )}
           </>
         )}
       </div>
