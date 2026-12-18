@@ -14,11 +14,5 @@
   "intent": true,
   "version": 1,
   "framework": "react",
-  "chosenAddOns": [
-    "eslint",
-    "compiler",
-    "paraglide",
-    "t3env",
-    "tanstack-query"
-  ]
+  "chosenAddOns": ["eslint", "compiler", "paraglide", "t3env", "tanstack-query"]
 }

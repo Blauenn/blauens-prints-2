@@ -1,38 +1,43 @@
 @import url("https://fonts.googleapis.com/css2?family=Noto+Sans+Thai+Looped:wght@100..900&display=swap");
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 
-@import 'tailwindcss';
+@import "tailwindcss";
 
 @theme {
-	--font-sans: Inter, system-ui, Avenir, Helvetica, Arial,
-		"Noto Sans Thai Looped", sans-serif;
-	--font-mono: "JetBrains Mono", monospace;
+  --font-sans:
+    Inter, system-ui, Avenir, Helvetica, Arial, "Noto Sans Thai Looped",
+    sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
 
-	--color-background: #171329;
-	--color-surface: #26203B;
+  --color-background: #171329;
+  --color-surface: #26203b;
 
-	--color-primary: #F3459E;
-	--color-secondary: #4338CA;
-	--color-highlight: #FFB38F;
-	--color-accent: #49D9D0;
+  --color-primary: #f3459e;
+  --color-secondary: #4338ca;
+  --color-highlight: #ffb38f;
+  --color-accent: #49d9d0;
 
-	--color-foreground: #FFF4EF;
+  --color-foreground: #fff4ef;
 }
 
 @utility scale-102 {
-	scale: 102%;
+  scale: 102%;
 }
 
 /* Grid background */
 body {
-	background-color: #FFF4EF;
+  background-color: #fff4ef;
 
-	background-image:
-		linear-gradient(color-mix(in srgb, var(--color-surface) 8%, transparent) 1px,
-			transparent 1px),
-		linear-gradient(90deg,
-			color-mix(in srgb, var(--color-surface) 8%, transparent) 1px,
-			transparent 1px);
+  background-image:
+    linear-gradient(
+      color-mix(in srgb, var(--color-surface) 8%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-surface) 8%, transparent) 1px,
+      transparent 1px
+    );
 
-	background-size: 24px 24px;
+  background-size: 24px 24px;
 }

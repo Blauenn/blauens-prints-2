@@ -26,9 +26,7 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "print_labs_name_unique": {
-          "columns": [
-            "name"
-          ],
+          "columns": ["name"],
           "nullsNotDistinct": false,
           "name": "print_labs_name_unique"
         }
@@ -128,12 +126,8 @@
           "tableFrom": "print_jobs",
           "tableTo": "images",
           "schemaTo": "public",
-          "columnsFrom": [
-            "image_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["image_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -142,12 +136,8 @@
           "tableFrom": "print_jobs",
           "tableTo": "people",
           "schemaTo": "public",
-          "columnsFrom": [
-            "person_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["person_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         },
@@ -156,12 +146,8 @@
           "tableFrom": "print_jobs",
           "tableTo": "print_labs",
           "schemaTo": "public",
-          "columnsFrom": [
-            "print_lab_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["print_lab_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -206,16 +192,12 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "people_facebook_handle_unique": {
-          "columns": [
-            "facebook_handle"
-          ],
+          "columns": ["facebook_handle"],
           "nullsNotDistinct": false,
           "name": "people_facebook_handle_unique"
         },
         "people_instagram_unique": {
-          "columns": [
-            "instagram"
-          ],
+          "columns": ["instagram"],
           "nullsNotDistinct": false,
           "name": "people_instagram_unique"
         }
@@ -344,12 +326,8 @@
           "tableFrom": "images",
           "tableTo": "categories",
           "schemaTo": "public",
-          "columnsFrom": [
-            "category_id"
-          ],
-          "columnsTo": [
-            "id"
-          ],
+          "columnsFrom": ["category_id"],
+          "columnsTo": ["id"],
           "onDelete": "no action",
           "onUpdate": "no action"
         }
@@ -357,10 +335,7 @@
       "compositePrimaryKeys": {},
       "uniqueConstraints": {
         "images_category_id_number_unique": {
-          "columns": [
-            "category_id",
-            "number"
-          ],
+          "columns": ["category_id", "number"],
           "nullsNotDistinct": false,
           "name": "images_category_id_number_unique"
         }
