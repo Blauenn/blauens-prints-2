@@ -140,12 +140,12 @@ export default function PrintImage({ print, searchQuery }: Props) {
               <div
                 key={job.printJob.personId}
                 className={`${job.printJob.deliveredAt && "opacity-40"}
-	      flex items-center gap-1`}
+	      flex items-start gap-1`}
               >
                 {job.printJob.deliveredAt && (
                   <CheckCircleIcon
                     weight="fill"
-                    className="text-[13px] mb-px opacity-80 text-green-400"
+                    className="basis-[10%] text-[14px] mt-0.5 mb-px opacity-80 text-green-400"
                   />
                 )}
                 <p
@@ -168,10 +168,10 @@ export default function PrintImage({ print, searchQuery }: Props) {
                     <HorizontalLine className="mt-1.5" />
                   )}
 
-                  <div className="flex items-center gap-1 text-highlight mt-1.5 opacity-80">
+                  <div className="flex items-start gap-1 text-highlight mt-1.5 opacity-80">
                     <matchIcon.icon
                       weight={matchIcon.weight}
-                      className="basis-[10%] text-[14px] mb-px"
+                      className="basis-[10%] text-[14px] mt-0.5 mb-px"
                     />
                     <p className="basis-[90%] text-[11px] font-semibold">
                       {firstMatch.value}

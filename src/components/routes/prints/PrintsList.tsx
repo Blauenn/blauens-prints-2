@@ -232,7 +232,7 @@ export default function PrintsList() {
                   <span className="bg-primary/80 text-foreground rounded-md shadow-md px-2 py-1.5 mx-2">
                     {displayedPrints.length}
                   </span>
-                  items
+                  items.
                 </>
               ) : (
                 !hasNextPage && (
@@ -245,7 +245,9 @@ export default function PrintsList() {
                     <span className="bg-primary/80 text-foreground rounded-md shadow-md px-2 py-1.5 mx-2">
                       {displayedPrints.length}
                     </span>
-                    <span className="opacity-50">items</span>
+                    <span className="opacity-50">
+                      {displayedPrints.length > 1 ? "items" : "item"}.
+                    </span>
                   </>
                 )
               )}

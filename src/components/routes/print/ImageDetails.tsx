@@ -29,6 +29,7 @@ export default function ImageDetails({ image }: Props) {
     cameraModel,
     lensModel,
     filename,
+    categoryId,
     width,
     height,
     exposureTime,
@@ -138,7 +139,7 @@ export default function ImageDetails({ image }: Props) {
       <HorizontalLine className="my-2" />
 
       <div className="flex flex-col gap-2">
-        {(photographer || copyright) && (
+        {categoryId === 1 && (
           <div className="flex flex-col gap-2 mb-2">
             {/* Photographer */}
             {photographer && (

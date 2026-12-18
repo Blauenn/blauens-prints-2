@@ -37,16 +37,6 @@ function RouteComponent() {
     }
   }, [])
 
-  // Scroll to the top once page load
-  // useEffect(() => {
-  //   requestAnimationFrame(() => {
-  //     window.scrollTo({
-  //       top: 0,
-  //       behavior: "smooth",
-  //     })
-  //   })
-  // }, [])
-
   return (
     <div className="relative">
       {/* Search bar */}
