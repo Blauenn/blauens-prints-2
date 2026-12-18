@@ -20,10 +20,10 @@ export default function PrintsSearchBar({
   const setSearchQuery = usePrintsSearch((state) => state.setSearchQuery)
   const submitSearch = usePrintsSearch((state) => state.submitSearch)
 
-  const buttonStyles = `h-full self-stretch rounded-md flex items-center justify-center gap-4 px-4 py-2 transition-all duration-200 ${
+  const buttonStyles = `h-full self-stretch rounded-md flex items-center justify-center gap-4 p-3 md:px-4 md:py-2.5 transition-all duration-200 ${
     invertColors
       ? "bg-surface text-foreground"
-      : "bg-surface text-foreground md:bg-foreground md:text-surface"
+      : "bg-foreground text-surface md:bg-foreground md:text-surface"
   }`
 
   const hoverStyles = invertColors
@@ -47,6 +47,7 @@ export default function PrintsSearchBar({
       {/* Search field */}
       <div className="w-full flex items-stretch gap-2">
         <InputField
+          icon={MagnifyingGlassIcon}
           value={searchQuery || initialValue}
           setValue={setSearchQuery}
           placeholder="Search for prints..."
@@ -60,6 +61,7 @@ export default function PrintsSearchBar({
               })
             }
           }}
+          className="w-full flex-1"
         >
           <button onClick={() => setSearchQuery("")}>
             <XCircleIcon

@@ -19,14 +19,14 @@ export default function PrintSortSettings({ className }: Props) {
       trigger={
         <button type="button" className={className}>
           {!descending ? (
-            <SortAscendingIcon weight="bold" className="text-xl" />
+            <SortAscendingIcon weight="bold" className="text-lg" />
           ) : (
-            <SortDescendingIcon weight="bold" className="text-xl" />
+            <SortDescendingIcon weight="bold" className="text-lg" />
           )}
           <p className="hidden lg:block">Sort</p>
         </button>
       }
-      className="mt-2 w-64 bg-surface text-foreground rounded-md p-6 shadow-lg"
+      className="mt-4 w-64 bg-surface text-foreground rounded-md shadow-sm shadow-foreground/10 p-6"
     >
       <div className="w-full flex items-center gap-5 mb-4">
         {/* Ascending or descending */}

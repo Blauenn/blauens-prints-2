@@ -20,11 +20,11 @@ export default function PrintsViewSettings({ className }: Props) {
     <Popover
       trigger={
         <button type="button" className={className}>
-          <EyeIcon weight="bold" className="text-xl" />
+          <EyeIcon weight="bold" className="text-lg" />
           <p className="hidden lg:block">View</p>
         </button>
       }
-      className="mt-2 w-64 bg-surface text-foreground rounded-md p-6 shadow-lg"
+      className="mt-4 w-64 bg-surface text-foreground rounded-md shadow-sm shadow-foreground/10 p-6"
     >
       <div className="flex items-center gap-4 mb-4">
         <EyeIcon weight="bold" className="text-2xl" />

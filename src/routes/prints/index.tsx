@@ -39,15 +39,8 @@ function RouteComponent() {
 
   return (
     <div className="relative">
-      {/* Search bar */}
-      <div className="md:hidden mb-8">
-        <PrintsSearchBar initialValue={search ?? ""} />
-      </div>
-
       {/* Prints */}
-      <div className="md:mt-2">
-        <PrintsList />
-      </div>
+      <PrintsList />
 
       {/* Scroll to top button */}
       {showScrollToTop && (
