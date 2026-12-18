@@ -58,9 +58,7 @@ export default function PrintImage({ print, searchQuery }: Props) {
   ].filter((item) => item.value?.toLowerCase().includes(query))
 
   const firstMatch = matchedValues[0]
-  const matchIcon = firstMatch
-    ? matchIcons[firstMatch.label as keyof typeof matchIcons]
-    : null
+  const matchIcon = matchIcons[firstMatch.label as keyof typeof matchIcons]
 
   const allDelivered = print.printJobs.every(
     (job) => job.printJob.deliveredAt !== null,
@@ -104,7 +102,7 @@ export default function PrintImage({ print, searchQuery }: Props) {
               </p>
               <p
                 className={`text-[11px] ${
-                  searchQuery && firstMatch?.label === "Image number"
+                  searchQuery && firstMatch.label === "Image number"
                     ? "bg-highlight text-surface font-black rounded-sm px-1"
                     : "opacity-50 font-semibold"
                 }`}
@@ -117,7 +115,7 @@ export default function PrintImage({ print, searchQuery }: Props) {
           {/* Image */}
           {(print.image.thumbnailUrl ?? print.image.imageUrl) ? (
             <img
-              src={print.image.thumbnailUrl ?? print.image.imageUrl!}
+              src={print.image.thumbnailUrl || print.image.imageUrl}
               alt={print.image.filename}
               className="text-[10px] w-full h-full object-cover rounded-md bg-foreground/5"
             />
@@ -159,26 +157,23 @@ export default function PrintImage({ print, searchQuery }: Props) {
             ))}
 
             {/* Matched search item*/}
-            {query &&
-              firstMatch &&
-              firstMatch.label != "Image number" &&
-              matchIcon && (
-                <>
-                  {print.printJobs.length > 1 && (
-                    <HorizontalLine className="mt-1.5" />
-                  )}
+            {query && firstMatch.label != "Image number" && (
+              <>
+                {print.printJobs.length > 1 && (
+                  <HorizontalLine className="mt-1.5" />
+                )}
 
-                  <div className="flex items-start gap-1 text-highlight mt-1.5 opacity-80">
-                    <matchIcon.icon
-                      weight={matchIcon.weight}
-                      className="basis-[10%] text-[14px] mt-0.5 mb-px"
-                    />
-                    <p className="basis-[90%] text-[11px] font-semibold">
-                      {firstMatch.value}
-                    </p>
-                  </div>
-                </>
-              )}
+                <div className="flex items-start gap-1 text-highlight mt-1.5 opacity-80">
+                  <matchIcon.icon
+                    weight={matchIcon.weight}
+                    className="basis-[10%] text-[14px] mt-0.5 mb-px"
+                  />
+                  <p className="basis-[90%] text-[11px] font-semibold">
+                    {firstMatch.value}
+                  </p>
+                </div>
+              </>
+            )}
           </div>
         )}
       </div>

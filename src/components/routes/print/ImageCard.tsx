@@ -15,7 +15,7 @@ export default function ImageCard({ image, verticalImage }: Props) {
       <div
         // Shorten the image card's width if it's a vertical image...
         // but only if the image is availble.
-        className={`${verticalImage && Boolean(imageUrl ?? thumbnailUrl) ? "w-[75%] sm:w-full" : "w-full"} bg-surface text-foreground rounded-md shadow-md`}
+        className={`${verticalImage && Boolean(imageUrl || thumbnailUrl) ? "w-[75%] sm:w-full" : "w-full"} bg-surface text-foreground rounded-md shadow-md`}
       >
         {/* Category + number */}
         <div className="text-[14px] flex items-center justify-between px-4 py-2.5 opacity-50">
@@ -24,10 +24,10 @@ export default function ImageCard({ image, verticalImage }: Props) {
         </div>
 
         {/* Image */}
-        <div className="">
-          {(imageUrl ?? thumbnailUrl) ? (
+        <div>
+          {imageUrl ? (
             <img
-              src={imageUrl ?? thumbnailUrl}
+              src={imageUrl}
               className={`w-full h-full object-cover rounded-md bg-foreground/5`}
             />
           ) : (

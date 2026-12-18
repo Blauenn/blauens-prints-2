@@ -16,12 +16,10 @@ export default function PrintInfo({ image, printJobs }: Props) {
 
   const isWiwiPrints = categoryId == 1
 
-  function hasDifferentPrintDetails(printJobs: PrintJobDetails[]) {
-    const first = printJobs[0]
+  function hasDifferentPrintDetails(jobs: PrintJobDetails[]) {
+    const first = jobs[0]
 
-    if (!first) return false
-
-    return printJobs.some(
+    return jobs.some(
       (job) =>
         job.printJob.printLabId !== first.printJob.printLabId ||
         job.printJob.size !== first.printJob.size ||

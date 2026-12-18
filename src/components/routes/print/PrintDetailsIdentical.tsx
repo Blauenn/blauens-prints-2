@@ -21,8 +21,6 @@ type Props = {
 export default function PrintDetailsIdentical({ image, printJobs }: Props) {
   const firstJob = printJobs[0]
 
-  if (!firstJob) return null
-
   const sentToLabAtDate = firstJob.printJob.sentToLabAt
     ? new Date(firstJob.printJob.sentToLabAt)
     : null

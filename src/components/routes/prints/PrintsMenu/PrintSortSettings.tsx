@@ -3,6 +3,7 @@ import { usePrintsSort } from "#/stores/usePrintsSort"
 import { SortAscendingIcon, SortDescendingIcon } from "@phosphor-icons/react"
 import PrintsSortDateTaken from "./sort/PrintsSortDateTaken"
 import PrintsSortPerson from "./sort/PrintsSortPerson"
+
 type Props = {
   className?: string
 }

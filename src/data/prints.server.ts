@@ -242,8 +242,6 @@ export async function getPrintDetails(imageId: number) {
     .where(eq(printJobs.imageId, imageId))
     .groupBy(images.id)
 
-  if (!result) return null
-
   return {
     image: {
       ...result.image,

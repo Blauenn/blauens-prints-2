@@ -17,7 +17,6 @@ function RouteComponent() {
   }
 
   if (isError) return <p>Something went wrong.</p>
-  if (!data) return <p>Print not found.</p>
 
   const image = data.image
   const printJobs = data.printJobs
