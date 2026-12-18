@@ -109,8 +109,8 @@ export default function PrintInfo({ image, printJobs }: Props) {
             </div>
 
             <div className="basis-[30%] xl:basis-[32%] flex flex-col gap-4">
-              {recipients}
               {printDetails}
+              {recipients}
             </div>
 
             <div className="basis-[30%] xl:basis-[32%] flex flex-col gap-4">

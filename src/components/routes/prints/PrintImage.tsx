@@ -93,8 +93,8 @@ export default function PrintImage({ print, searchQuery }: Props) {
         >
           {/* Category + number */}
           {!imageOnly && (
-            <div className="flex items-center justify-between px-2 py-1.5">
-              <p className="text-[11px] font-semibold opacity-50">
+            <div className="flex items-center justify-between px-2 py-1.5 gap-4">
+              <p className="text-[11px] font-semibold opacity-50 w-full truncate">
                 <span className="hidden @[160px]:inline">
                   {print.category.name}
                 </span>

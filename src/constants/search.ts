@@ -1,2 +1,2 @@
-export const photographerSkip = ["nawee"]
-export const copyrightSkip = ["nawee"]
+export const photographerSkip = ["nawee", "wiwi"]
+export const copyrightSkip = ["nawee", "wiwi"]
