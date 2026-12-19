@@ -23,7 +23,7 @@ export default function RootLayout() {
 
         {/* Bottom fade for the home page only */}
         {isHomePage && (
-          <div className="pointer-events-none fixed bottom-0 left-0 z-50 h-64 w-full bg-linear-to-t bg- from-surface/80 to-transparent transition-all duration-200 animate-[fadeIn_1s_ease-in_forwards]" />
+          <div className="pointer-events-none fixed bottom-0 left-0 z-50 h-64 w-full bg-linear-to-t bg- from-surface/80 to-transparent transition-all duration-200 animate-[fadeIn_200ms_ease-in]" />
         )}
       </main>
     </div>

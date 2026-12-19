@@ -25,9 +25,9 @@ type Props = {
 export default function PrintImage({ print, searchQuery }: Props) {
   // Routes / URLs
   const location = useLocation()
-
   const returnTo = location.pathname + location.searchStr + location.hash
 
+  // View settings
   const dimDelivered = usePrintsView((state) => state.dimDelivered)
   const imageOnly = usePrintsView((state) => state.imageOnly)
 
