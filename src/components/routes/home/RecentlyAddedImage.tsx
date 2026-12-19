@@ -1,5 +1,5 @@
 import { ImageBrokenIcon } from "@phosphor-icons/react"
-import { Link } from "@tanstack/react-router"
+import { Link, useLocation } from "@tanstack/react-router"
 
 type Props = {
   image: {
@@ -12,8 +12,19 @@ type Props = {
 }
 
 export default function RecentlyAddedImage({ image }: Props) {
+  // Routes / URLs
+  const location = useLocation()
+  const returnTo = location.pathname + location.searchStr + location.hash
+
   return (
-    <Link to="/prints/$id" params={{ id: String(image.id) }}>
+    <Link
+      to="/prints/$id"
+      params={{ id: String(image.id) }}
+      state={(prev) => ({
+        ...prev,
+        returnTo,
+      })}
+    >
       <div className="@container bg-surface text-foreground rounded-md overflow-hidden shadow-md shadow-surface/25 hover:scale-102 transition-all duration-200 cursor-pointer">
         <div
           className={`w-full relative rounded-md ${

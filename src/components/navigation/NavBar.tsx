@@ -3,6 +3,7 @@ import { ImagesIcon, ListIcon } from "@phosphor-icons/react"
 import { useEffect, useState } from "react"
 import PrintsSearchBar from "../routes/prints/PrintsSearchBar"
 import NavBarMobileDrawer from "./NavBarMobileDrawer"
+import ReturnButton from "../ui/ReturnButton"
 
 export default function NavBar() {
   // Routes
@@ -48,12 +49,22 @@ export default function NavBar() {
         } w-full rounded-md flex items-center justify-between gap-6 px-4 transition-all duration-200`}
       >
         {/* Home link */}
-        <Link
-          to="/"
-          className={`w-fit ${isPrintsPage ? "hidden md:block" : ""} hover:text-primary transition-all duration-200 cursor-pointer`}
+        <div
+          className={`items-center gap-3 ${
+            isPrintsPage ? "hidden md:flex" : "flex"
+          }`}
         >
-          <p className="text-2xl font-black">Blauens Prints</p>
-        </Link>
+          <div className="hidden md:block">
+            <ReturnButton arrowOnly />
+          </div>
+
+          <Link
+            to="/"
+            className={`w-fit ${isPrintsPage ? "hidden md:block" : ""} hover:text-primary transition-all duration-200 cursor-pointer`}
+          >
+            <p className="text-2xl font-black">Blauens Prints</p>
+          </Link>
+        </div>
 
         {/* Links */}
         <div className="hidden md:flex items-center gap-2">
@@ -71,7 +82,7 @@ export default function NavBar() {
 
         {/* Search bar */}
         {isPrintsPage && (
-          <div className="md:basis-[60%]">
+          <div className="w-0 flex-1 min-w-0 md:basis-[60%]">
             <PrintsSearchBar
               initialValue={search ?? ""}
               invertColors={!isScrolled}

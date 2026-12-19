@@ -15,7 +15,7 @@ import {
   InstagramLogoIcon,
   TagIcon,
 } from "@phosphor-icons/react"
-import { Link } from "@tanstack/react-router"
+import { Link, useLocation } from "@tanstack/react-router"
 
 type Props = {
   print: Awaited<ReturnType<typeof getPrints>>[number]
@@ -23,6 +23,11 @@ type Props = {
 }
 
 export default function PrintImage({ print, searchQuery }: Props) {
+  // Routes / URLs
+  const location = useLocation()
+
+  const returnTo = location.pathname + location.searchStr + location.hash
+
   const dimDelivered = usePrintsView((state) => state.dimDelivered)
   const imageOnly = usePrintsView((state) => state.imageOnly)
 
@@ -75,7 +80,15 @@ export default function PrintImage({ print, searchQuery }: Props) {
     : print.printJobs
 
   return (
-    <Link to="/prints/$id" params={{ id: String(print.image.id) }}>
+    <Link
+      to="/prints/$id"
+      params={{ id: String(print.image.id) }}
+
+      state={(prev) => ({
+        ...prev,
+        returnTo,
+      })}
+    >
       <div
         className={`${dimDelivered && allDelivered && "opacity-40"}
 	  @container bg-surface text-foreground rounded-md overflow-hidden shadow-md shadow-surface/25 hover:scale-102 transition-all duration-200 cursor-pointer`}

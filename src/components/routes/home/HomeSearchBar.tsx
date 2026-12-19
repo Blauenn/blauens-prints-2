@@ -25,11 +25,11 @@ export default function HomeSearchBar() {
   }
 
   return (
-    <div className="flex items-center gap-4">
-      <div className="flex items-center gap-3 bg-foreground text-surface border border-surface/25 rounded-md px-4 py-2">
+    <div className="flex items-center gap-4 min-w-0">
+      <div className="flex items-center gap-3 min-w-0 flex-1 bg-foreground text-surface border border-surface/25 rounded-md px-4 py-2">
         <MagnifyingGlassIcon
           weight="bold"
-          className="w-6 text-xl mr-2 opacity-75"
+          className="max-[388px]:hidden w-6 text-xl mr-2 opacity-75"
         />
         <input
           value={searchQuery}
@@ -45,9 +45,10 @@ export default function HomeSearchBar() {
       <button
         onClick={handleSearch}
         disabled={!searchQuery.trim()}
-        className="self-stretch bg-surface hover:bg-surface/75 text-foreground rounded-md px-4 py-2 transition-all duration-200 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
+        className="self-stretch bg-surface hover:bg-surface/75 text-foreground rounded-md flex items-center gap-3 px-4 py-2 transition-all duration-200 cursor-pointer disabled:opacity-35 disabled:cursor-not-allowed"
       >
-        <p className="text-md font-semibold">Search</p>
+        <MagnifyingGlassIcon weight="bold" className="text-xl" />
+        <p className="hidden md:block text-md font-semibold">Search</p>
       </button>
     </div>
   )

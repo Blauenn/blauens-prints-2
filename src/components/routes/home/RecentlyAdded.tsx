@@ -16,9 +16,13 @@ export default function RecentlyAdded() {
           ? 36
           : width >= 824
             ? 30
-            : width >= 552
-              ? 20
-              : 16
+            : width >= 688
+              ? 25
+              : width >= 552
+                ? 20
+                : 16
+
+  const columnWidth = width < 416 ? 96 : 128
 
   const { data: images = [], isPending } = useRecentlyAdded(amount)
 
@@ -30,7 +34,7 @@ export default function RecentlyAdded() {
         key={`${images.map((image) => image.id).join(",")}${amount}`}
         items={images}
         render={({ data: image }) => <RecentlyAddedImage image={image} />}
-        columnWidth={128}
+        columnWidth={columnWidth}
         columnGutter={8}
         rowGutter={8}
         itemKey={(image) => image.id}

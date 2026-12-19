@@ -1,8 +1,8 @@
 import type { PrintJobDetails } from "#/data/prints.server"
 import type { images } from "#/db/schema"
 import ImageCard from "./ImageCard"
-import ImageDetails from "./ImageDetails"
 import ImageKeywords from "./ImageKeywords"
+import ImageTechnicalDetails from "./ImageTechnicalDetails"
 import PrintDetailsIdentical from "./PrintDetailsIdentical"
 import PrintsRecipients from "./PrintsRecipients"
 
@@ -53,7 +53,7 @@ export default function PrintInfo({ image, printJobs }: Props) {
   const printDetails = (
     <PrintDetailsIdentical image={image} printJobs={printJobs} />
   )
-  const imageDetails = <ImageDetails image={image} />
+  const imageDetails = <ImageTechnicalDetails image={image} />
   const imageKeywords =
     keywords && keywords.length > 1 ? (
       <ImageKeywords keywords={keywords} />

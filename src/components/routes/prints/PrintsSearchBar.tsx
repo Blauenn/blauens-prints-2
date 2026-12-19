@@ -27,8 +27,8 @@ export default function PrintsSearchBar({
   }`
 
   const hoverStyles = invertColors
-    ? "bg-surface md:hover:bg-surface/75"
-    : "hover:bg-surface/75 md:hover:bg-foreground/75"
+    ? "hover:bg-surface/75"
+    : "hover:bg-foreground/75"
 
   return (
     <div className="w-full flex items-stretch gap-4">

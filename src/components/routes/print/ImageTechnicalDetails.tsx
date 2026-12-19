@@ -23,7 +23,7 @@ type Props = {
   image: PrintDetails["image"]
 }
 
-export default function ImageDetails({ image }: Props) {
+export default function ImageTechnicalDetails({ image }: Props) {
   const {
     cameraName,
     cameraModel,
