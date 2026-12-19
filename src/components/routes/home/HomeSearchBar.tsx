@@ -38,7 +38,7 @@ export default function HomeSearchBar() {
             if (e.key === "Enter") handleSearch()
           }}
           placeholder="Search for prints..."
-          className="text-md outline-none"
+          className="w-full text-md outline-none"
         />
       </div>
 
