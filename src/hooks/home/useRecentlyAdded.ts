@@ -5,6 +5,6 @@ export function useRecentlyAdded(amount: number = 30) {
   return useQuery({
     queryKey: ["recently-added", amount],
     queryFn: () => getRecentlyAddedImagesFn({ data: amount }),
-    staleTime: 5 * 60 * 1000,
+    staleTime: 60 * 60 * 1000,
   })
 }

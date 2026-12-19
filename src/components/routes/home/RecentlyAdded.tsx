@@ -1,8 +1,8 @@
-import { useRecentlyAdded } from "@/hooks/prints/useRecentlyAdded"
 import { Masonry } from "masonic"
 import RecentlyAddedImage from "./RecentlyAddedImage"
 import useScreenSize from "#/hooks/useScreenSize"
 import SkeletonRecentlyAdded from "./skeletons/SkeletonRecentlyAdded"
+import { useRecentlyAdded } from "#/hooks/home/useRecentlyAdded"
 
 export default function RecentlyAdded() {
   const width = useScreenSize()

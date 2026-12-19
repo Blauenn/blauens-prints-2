@@ -51,8 +51,8 @@ export default function SkeletonPrintInfo() {
         </div>
 
         <div className="basis-[30%] xl:basis-[32%] flex flex-col gap-4">
-          <SkeletonPrintsRecipients />
           <SkeletonPrintDetailsIdentical />
+          <SkeletonPrintsRecipients />
         </div>
 
         <div className="basis-[30%] xl:basis-[32%] flex flex-col gap-4">

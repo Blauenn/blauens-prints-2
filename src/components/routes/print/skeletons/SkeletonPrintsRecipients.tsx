@@ -1,7 +1,7 @@
 import SkeletonDetailLineStacked from "./SkeletonDetailLineStacked"
 
 export default function SkeletonPrintsRecipients() {
-  const skeletons = Array.from({ length: 3 }, (_, index) => index)
+  const skeletons = Array.from({ length: 2 }, (_, index) => index)
 
   return (
     <div className="bg-surface rounded-md shadow-md px-4 py-6 animate-pulse">
@@ -9,7 +9,7 @@ export default function SkeletonPrintsRecipients() {
         <SkeletonDetailLineStacked noContent />
       </div>
 
-      <div className="grid min-[500px]:grid-cols-2 sm:grid-cols-1 md:grid-cols-2 gap-4">
+      <div className="grid sm:grid-cols-1 gap-4">
         {skeletons.map((item) => (
           <div key={item} className="break-inside-avoid mb-4`">
             <SkeletonPrintRecipientCard />
