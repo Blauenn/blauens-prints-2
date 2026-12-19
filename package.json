@@ -29,6 +29,7 @@
     "dotenv": "^18.0.10",
     "drizzle-orm": "^0.45.4",
     "masonic": "^4.1.0",
+    "nitro": "^3.0.261211-rc",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "tailwindcss": "^4.1.18",
@@ -39,7 +40,6 @@
   },
   "devDependencies": {
     "@inlang/paraglide-js": "^2.13.1",
-    "@netlify/vite-plugin-tanstack-start": "^1.4.0",
     "@rolldown/plugin-babel": "^0.2.3",
     "@tanstack/devtools-vite": "0.8.7",
     "@tanstack/eslint-config": "0.5.0",
@@ -67,6 +67,7 @@
     "esbuild@0.28.2": true,
     "bufferutil@4.2.0": true,
     "es5-ext@0.10.64": true,
-    "utf-8-validate@5.0.10": true
+    "utf-8-validate@5.0.10": true,
+    "esbuild@0.28.1": true
   }
 }
