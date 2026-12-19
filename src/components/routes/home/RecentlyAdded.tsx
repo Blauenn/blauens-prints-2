@@ -3,8 +3,14 @@ import RecentlyAddedImage from "./RecentlyAddedImage"
 import useScreenSize from "#/hooks/useScreenSize"
 import SkeletonRecentlyAdded from "./skeletons/SkeletonRecentlyAdded"
 import { useRecentlyAdded } from "#/hooks/home/useRecentlyAdded"
+import { useRouterState } from "@tanstack/react-router"
 
 export default function RecentlyAdded() {
+  // Routes
+  const pathname = useRouterState({
+    select: (state) => state.resolvedLocation?.pathname,
+  })
+
   const width = useScreenSize()
 
   const amount =
@@ -29,9 +35,9 @@ export default function RecentlyAdded() {
   if (isPending) return <SkeletonRecentlyAdded />
 
   return (
-    <div className="w-full flex flex-col">
+    <div className="w-full flex justify-center">
       <Masonry
-        key={`${images.map((image) => image.id).join(",")}${amount}`}
+        key={`${images.map((image) => image.id).join(",")}-${amount}-${pathname}`}
         items={images}
         render={({ data: image }) => <RecentlyAddedImage image={image} />}
         columnWidth={columnWidth}

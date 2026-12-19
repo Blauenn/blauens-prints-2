@@ -1,6 +1,8 @@
-export default function SkeletonRecentlyAdded() {
-  const heights = [160, 220, 180, 240, 150, 200, 230, 170]
+const aspectRatios = ["3/4", "4/3", "2/3", "3/2", "5/4", "4/5"]
 
+const shuffledRatios = [...aspectRatios].sort(() => Math.random() - 0.5)
+
+export default function SkeletonRecentlyAdded() {
   return (
     <div className="w-full [column-width:128px] gap-x-2">
       {Array.from({ length: 128 }, (_, index) => (
@@ -10,7 +12,9 @@ export default function SkeletonRecentlyAdded() {
         >
           <div
             className="w-full bg-foreground/10 animate-pulse"
-            style={{ height: heights[index % heights.length] }}
+            style={{
+              aspectRatio: shuffledRatios[index % shuffledRatios.length],
+            }}
           />
         </div>
       ))}

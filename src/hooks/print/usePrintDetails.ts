@@ -1,11 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 
-import { getPrintDetailsFn } from "#/data/prints.functions"
+import { printDetailsQueryOptions } from "#/data/prints.functions"
 
-export function usePrintDetails(imageId: number) {
-  return useQuery({
-    queryKey: ["print-details", imageId],
-    queryFn: () => getPrintDetailsFn({ data: imageId }),
-    staleTime: 60 * 60 * 1000,
-  })
+export function usePrintDetails(id: number) {
+  return useQuery(printDetailsQueryOptions(id))
 }

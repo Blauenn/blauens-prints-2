@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start"
 import { z } from "zod"
 
 import { getPrintDetails, getPrints } from "./prints.server"
+import { queryOptions } from "@tanstack/react-query"
 
 export const getPrintsFn = createServerFn({
   method: "GET",
@@ -30,3 +31,11 @@ export const getPrintDetailsFn = createServerFn({
 })
   .validator(z.number().int().positive())
   .handler(({ data }) => getPrintDetails(data))
+
+export function printDetailsQueryOptions(id: number) {
+  return queryOptions({
+    queryKey: ["print-details", id],
+    queryFn: () => getPrintDetailsFn({ data: id }),
+    staleTime: 60 * 60 * 1000,
+  })
+}

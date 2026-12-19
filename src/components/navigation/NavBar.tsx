@@ -8,7 +8,8 @@ import ReturnButton from "../ui/ReturnButton"
 export default function NavBar() {
   // Routes
   const pathname = useRouterState({
-    select: (state) => state.location.pathname,
+    select: (state) =>
+      state.resolvedLocation?.pathname ?? state.location.pathname,
   })
   const search = useRouterState({
     select: (state) => state.location.search.search,

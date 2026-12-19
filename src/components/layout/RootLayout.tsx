@@ -4,7 +4,8 @@ import NavBar from "../navigation/NavBar"
 export default function RootLayout() {
   // Routes
   const pathname = useRouterState({
-    select: (state) => state.location.pathname,
+    select: (state) =>
+      state.resolvedLocation?.pathname ?? state.location.pathname,
   })
 
   const isHomePage = pathname === "/"
