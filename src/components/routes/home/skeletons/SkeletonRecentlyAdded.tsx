@@ -1,6 +1,4 @@
-const aspectRatios = ["3/4", "4/3", "2/3", "3/2", "5/4", "4/5"]
-
-const shuffledRatios = [...aspectRatios].sort(() => Math.random() - 0.5)
+const aspectRatios = ["1/1", "3/4", "4/3", "2/3", "3/2", "5/4", "4/5", "16/9"]
 
 export default function SkeletonRecentlyAdded() {
   return (
@@ -13,7 +11,10 @@ export default function SkeletonRecentlyAdded() {
           <div
             className="w-full bg-foreground/10 animate-pulse"
             style={{
-              aspectRatio: shuffledRatios[index % shuffledRatios.length],
+              aspectRatio:
+                aspectRatios[
+                  (index * 5 + Math.floor(index / 8)) % aspectRatios.length
+                ],
             }}
           />
         </div>

@@ -63,7 +63,9 @@ export default function PrintImage({ print, searchQuery }: Props) {
   ].filter((item) => item.value?.toLowerCase().includes(query))
 
   const firstMatch = matchedValues[0]
-  const matchIcon = matchIcons[firstMatch.label as keyof typeof matchIcons]
+  const matchIcon = firstMatch
+    ? matchIcons[firstMatch.label as keyof typeof matchIcons]
+    : undefined
 
   const allDelivered = print.printJobs.every(
     (job) => job.printJob.deliveredAt !== null,
@@ -115,7 +117,7 @@ export default function PrintImage({ print, searchQuery }: Props) {
               </p>
               <p
                 className={`text-[11px] ${
-                  searchQuery && firstMatch.label === "Image number"
+                  searchQuery && firstMatch?.label === "Image number"
                     ? "bg-highlight text-surface font-black rounded-sm px-1"
                     : "opacity-50 font-semibold"
                 }`}
@@ -170,7 +172,7 @@ export default function PrintImage({ print, searchQuery }: Props) {
             ))}
 
             {/* Matched search item*/}
-            {query && firstMatch.label != "Image number" && (
+            {query && matchIcon && firstMatch.label != "Image number" && (
               <>
                 {print.printJobs.length > 1 && (
                   <HorizontalLine className="mt-1.5" />
