@@ -19,6 +19,11 @@ export default function RootLayout() {
         } pt-28 pb-8 2xl:px-56`}
       >
         <Outlet />
+
+        {/* Bottom fade for the home page only */}
+        {isHomePage && (
+          <div className="pointer-events-none fixed bottom-0 left-0 z-50 h-64 w-full bg-linear-to-t bg- from-surface/80 to-transparent" />
+        )}
       </main>
     </div>
   )

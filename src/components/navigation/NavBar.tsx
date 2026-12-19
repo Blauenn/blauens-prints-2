@@ -46,7 +46,7 @@ export default function NavBar() {
           isScrolled
             ? "bg-surface text-foreground shadow-foreground/10 shadow-sm py-4 md:py-6 md:px-8"
             : "bg-transparent text-surface py-4"
-        } w-full rounded-md flex items-center justify-between gap-6 px-4 transition-all duration-200`}
+        } w-full rounded-md flex items-center justify-between gap-12 lg:gap-16 px-4 transition-all duration-200`}
       >
         {/* Home link */}
         <div
