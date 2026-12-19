@@ -16,6 +16,7 @@ import { usePrintsSort } from "#/stores/usePrintsSort"
 import { usePrintsView } from "#/stores/usePrintsView"
 import { searchPrints } from "#/utils/prints/searchPrints"
 import { getLowestHandle } from "#/utils/prints/sortPrints"
+import PrintsNotFound from "./PrintsNotFound"
 
 export default function PrintsList() {
   // Search stores
@@ -167,19 +168,6 @@ export default function PrintsList() {
     return <p>Something went wrong.</p>
   }
 
-  if (displayedPrints.length == 0) {
-    return (
-      <div className="min-h-64 flex items-center justify-center opacity-80">
-        <div className="flex flex-col items-center gap-4">
-          <SmileySadIcon size={80} weight="duotone" />
-          <p className="text-lg text-center font-semibold">
-            No items matched your search
-          </p>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <>
       <Masonry
@@ -205,6 +193,11 @@ export default function PrintsList() {
           </div>
         ) : (
           <>
+            {/* No prints found */}
+            <div className="mb-16">
+              {displayedPrints.length === 0 && <PrintsNotFound />}
+            </div>
+
             {/* Items count */}
             <p className="text-md font-semibold text-center mb-4 leading-10">
               {!activeSearchQuery ? (
